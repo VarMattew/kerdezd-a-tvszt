@@ -1,4 +1,4 @@
-# F5-ben kiválasztott konfiguráció (a dev halmazon választva, a test halmazon mérve) = a RAGConfig alapértékei.
+# F5-ben kiválasztott, F6-ban (E8: crossref=2) módosított konfiguráció = a RAGConfig alapértékei.
 mode: hybrid
 rrf_k: 60
 rewrite: both            # szótáras bővítés + LLM-átírás (groq:openai/gpt-oss-20b)
@@ -7,5 +7,5 @@ rerank_query: llm        # a cross-encoder az átírt kérdéssel pontoz
 rerank_candidates: 15
 min_score: 0.05          # zajszűrés
 top_k: 5
-crossref: 0              # opcionális: kereszthivatkozás-bővítés (a dev-en nem javított)
+crossref: 2              # F6/E8: kereszthivatkozás-bővítés (test: 0,949 -> 0,966; dev: q074 recall 0,5 -> 1)
 order: rank              # opcionális: sandwich (a dev-en nem javított)

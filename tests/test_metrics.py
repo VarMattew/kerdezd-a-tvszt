@@ -39,3 +39,23 @@ def test_equivalence_groups_count_once():
     m = retrieval_metrics(["vik_msc_zv:tvsz149:3", "tvsz:149:3", "x"], gold, groups=groups)
     assert m["recall@3"] == 0.5 and m["mrr"] == 1.0
     assert citation_metrics(["tvsz:149:3"], gold, groups=groups)["cit_recall"] == 0.5
+
+
+def test_coverage_metrics_window_covers_several_golds():
+    from metrics import coverage_metrics
+
+    covers = [["x:1"], ["tvsz:1:1", "tvsz:1:2"], ["tvsz:1:1"]]
+    m = coverage_metrics(covers, ["tvsz:1:1", "tvsz:1:2"], ks=(1, 2, 3))
+    assert m["hit@1"] == 0.0 and m["hit@2"] == 1.0
+    assert m["recall@2"] == 1.0 and m["recall@3"] == 1.0  # a második ablak mindkettőt lefedi, az ismétlés nem számít
+    assert m["mrr"] == 0.5
+
+
+def test_cohen_kappa():
+    from judge_validation import kappa
+
+    a = ["correct", "correct", "partial", "incorrect"]
+    assert kappa(a, a, False) == 1.0
+    b = ["correct", "partial", "partial", "incorrect"]
+    assert 0 < kappa(a, b, False) < 1
+    assert kappa(a, b, True) > kappa(a, b, False)  # a szomszédos kategóriák tévesztése a súlyozottban kisebb hiba

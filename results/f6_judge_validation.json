@@ -1,0 +1,49 @@
+{
+ "n": 25,
+ "agreement": 0.88,
+ "kappa": 0.7989,
+ "kappa_linear": 0.8739,
+ "confusion_human_rows_judge_cols": {
+  "correct": {
+   "correct": 12,
+   "partial": 2,
+   "incorrect": 0
+  },
+  "partial": {
+   "correct": 0,
+   "partial": 2,
+   "incorrect": 1
+  },
+  "incorrect": {
+   "correct": 0,
+   "partial": 0,
+   "incorrect": 8
+  }
+ },
+ "disagreements": [
+  {
+   "item": 4,
+   "source": "f5_final_answers_test_qwen",
+   "id": "q053",
+   "judge": "partial",
+   "judge_reason": "A rendszer válasza tartalmazza a kikérésre vonatkozó határidőt (3 munkanap), de hiányzik belőle a KTB válaszadási határidejére vonatkozó információ (5 nap).",
+   "human": "correct"
+  },
+  {
+   "item": 19,
+   "source": "baseline_answers_test",
+   "id": "q016",
+   "judge": "incorrect",
+   "judge_reason": "A referenciaválasz tartalmazza a pontos határidőket, de a rendszer válasza azt állítja, hogy a szabályzat nem tartalmazza ezeket, így helytelen.",
+   "human": "partial"
+  },
+  {
+   "item": 24,
+   "source": "f5_final_answers_test_qwen",
+   "id": "q006",
+   "judge": "partial",
+   "judge_reason": "A rendszer helyesen adta meg a kreditet (5), de bizonytalan az ajánlott félév tekintetében (0. és 1. félévet említ a referencia 1. féléve helyett), és kifelejtette az érdemjegy típusát is.",
+   "human": "correct"
+  }
+ ]
+}

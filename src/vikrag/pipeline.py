@@ -19,11 +19,12 @@ from .retrieve.query import query_variants
 
 # Az alapértékek a F5-ben kiválasztott konfiguráció (configs/final.yaml). A F3-as baseline: configs/baseline.yaml
 # (rewrite=none, rerank="", min_score=0).
-BASELINE = {"rewrite": "none", "rerank": "", "min_score": 0.0}
+BASELINE = {"rewrite": "none", "rerank": "", "min_score": 0.0, "crossref": 0}  # F3-as baseline
 
 
 @dataclass
 class RAGConfig:
+    corpus: str = ""  # "" = a fő index; E2/E3: korpuszváltozat (data/index/var_<név>, scripts/build_variants.py)
     mode: str = "hybrid"  # bm25 | dense | hybrid
     candidates: int = 50  # rangsoronként ennyi jelölt megy a fúzióba
     rrf_k: int = 60
@@ -34,8 +35,9 @@ class RAGConfig:
     rerank_query: str = "llm"  # orig | llm – melyik kérdésváltozattal pontoz a cross-encoder
     min_score: float = 0.05  # zajszűrés: ennél kisebb reranker-valószínűségű chunk nem kerül az LLM elé
     min_keep: int = 1  # ...de legalább ennyi marad
+    rel_score: float = 0.0  # E12: relatív küszöb – a legjobb reranker-pontszám ennyiszeresénél gyengébb chunk kiesik
     top_k: int = 5  # ennyi chunk kerül az LLM elé (lost in the middle: 3–5)
-    crossref: int = 0  # a top chunkok kereszthivatkozásaiból legfeljebb ennyit fűzünk a kontextushoz
+    crossref: int = 2  # F6/E8: a top chunkok kereszthivatkozásaiból legfeljebb ennyit fűzünk a kontextushoz
     order: str = "rank"  # rank | sandwich (a legjobbak a kontextus elején és végén)
     models: list[str] = field(default_factory=lambda: list(DEFAULT_GENERATOR))
     prompt: str = "answer_v1"
@@ -68,9 +70,10 @@ def sandwich(items: list) -> list:
 class RAG:
     def __init__(self, config: RAGConfig | None = None, retriever: HybridRetriever | None = None):
         self.config = config or RAGConfig()
-        self.retriever = retriever or HybridRetriever.load(
-            use_bm25=self.config.mode in ("bm25", "hybrid"), use_dense=self.config.mode in ("dense", "hybrid")
-        )
+        if retriever is None:
+            retriever = (HybridRetriever.load_variant(self.config.corpus) if self.config.corpus else HybridRetriever.load(
+                use_bm25=self.config.mode in ("bm25", "hybrid"), use_dense=self.config.mode in ("dense", "hybrid")))
+        self.retriever = retriever
         self._reranker = None
         self._by_id = {c["chunk_id"]: i for i, c in enumerate(self.retriever.chunks)}
 
@@ -79,7 +82,7 @@ class RAG:
         if self._reranker is None and self.config.rerank:
             from .retrieve.rerank import Reranker
 
-            self._reranker = Reranker(self.config.rerank)
+            self._reranker = Reranker(self.config.rerank, with_header=self.retriever.with_header)
         return self._reranker
 
     def ranked(self, question: str, k: int | None = None) -> tuple[list[Hit], dict]:
@@ -108,8 +111,9 @@ class RAG:
     def context(self, hits: list[Hit]) -> list[Hit]:
         """Zajszűrés + kereszthivatkozás-bővítés + sorrend: ami ténylegesen az LLM elé kerül."""
         c = self.config
-        if c.min_score > 0 and hits and "rerank" in hits[0].scores:
-            kept = [h for h in hits if h.scores["rerank"] >= c.min_score]
+        if (c.min_score > 0 or c.rel_score > 0) and hits and "rerank" in hits[0].scores:
+            thr = max(c.min_score, c.rel_score * hits[0].scores["rerank"])
+            kept = [h for h in hits if h.scores["rerank"] >= thr]
             hits = kept if len(kept) >= c.min_keep else hits[: c.min_keep]
         if c.crossref:
             have = {h.chunk["chunk_id"] for h in hits}

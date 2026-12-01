@@ -29,3 +29,6 @@ Thumbs.db
 
 # Keresőindexek (scripts/build_index.py-val újragyárthatók)
 data/index/
+
+# futási naplók (eredmények: results/*.json)
+results/_*.log

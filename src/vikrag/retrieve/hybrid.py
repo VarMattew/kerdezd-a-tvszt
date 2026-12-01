@@ -6,10 +6,11 @@ F5: súlyozott RRF (w_r: rangsoronkénti súly, pl. gyengébb BM25 → kisebb s�
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
 
 from ..index.bm25 import BM25Index
-from ..index.common import load_chunks
+from ..index.common import INDEX_DIR, ROOT, load_chunks
 from ..index.dense import DenseIndex
 
 
@@ -45,10 +46,20 @@ class HybridRetriever:
         self.chunks = chunks or load_chunks()
         self.bm25 = bm25
         self.dense = dense
+        self.with_header = True  # a reranker is így látja a chunkot
 
     @classmethod
     def load(cls, use_bm25: bool = True, use_dense: bool = True) -> "HybridRetriever":
         return cls(BM25Index.load() if use_bm25 else None, DenseIndex.load() if use_dense else None)
+
+    @classmethod
+    def load_variant(cls, name: str) -> "HybridRetriever":
+        """E2/E3 korpuszváltozat (scripts/build_variants.py): data/index/var_<név>/{bm25,dense,meta.json}."""
+        d = INDEX_DIR / f"var_{name}"
+        meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+        obj = cls(BM25Index.load(d / "bm25"), DenseIndex.load(d / "dense"), load_chunks(str(ROOT / meta["chunks_file"])))
+        obj.with_header = meta.get("with_header", True)
+        return obj
 
     def search(self, query: str, k: int = 20, mode: str = "hybrid", candidates: int = 50, rrf_k: int = 60) -> list[Hit]:
         """mode: 'bm25' | 'dense' | 'hybrid' (E1 kísérlet)."""

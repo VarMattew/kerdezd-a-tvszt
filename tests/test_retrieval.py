@@ -67,9 +67,11 @@ def test_context_filter_crossref_sandwich():
     chunks = [{"chunk_id": f"c{i}", "crossrefs": ["c9"] if i == 0 else []} for i in range(10)]
     fake = SimpleNamespace(chunks=chunks)
     hits = [Hit(i, chunks[i], s, {}, {"rerank": s}) for i, s in enumerate([0.9, 0.5, 0.04, 0.01])]
-    rag = RAG(RAGConfig(min_score=0.05), retriever=fake)
+    rag = RAG(RAGConfig(min_score=0.05, crossref=0), retriever=fake)
     assert [h.chunk["chunk_id"] for h in rag.context(hits)] == ["c0", "c1"]
-    rag = RAG(RAGConfig(min_score=0.95, min_keep=1), retriever=fake)
+    rag = RAG(RAGConfig(min_score=0.95, min_keep=1, crossref=0), retriever=fake)
     assert [h.chunk["chunk_id"] for h in rag.context(hits)] == ["c0"]
+    rag = RAG(RAGConfig(min_score=0.05), retriever=fake)  # F6 óta alapértelmezés: crossref=2
+    assert [h.chunk["chunk_id"] for h in rag.context(hits)] == ["c0", "c1", "c9"]
     rag = RAG(RAGConfig(crossref=2, order="sandwich", min_score=0.0), retriever=fake)
     assert [h.chunk["chunk_id"] for h in rag.context(hits)] == ["c0", "c2", "c9", "c3", "c1"]

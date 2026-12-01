@@ -340,7 +340,7 @@ HF/
 | **F7a – Korai telepítés** | nov. 21. | minimális Gradio-felület a HF Space-en | a publikus URL él (telepítési gondok korán kiderülnek) |
 | **F4 – Kiértékelő halmaz** ✅ (nov. 25.) | nov. 20–24. | 80–100 kérdés, dev/test felosztás, metrikakód | `questions.jsonl` kézzel ellenőrizve, baseline-számok megvannak |
 | **F5 – Advanced RAG** ✅ (nov. 28.) | nov. 24–28. | reranker, zajszűrés, lekérdezés-feldolgozás, kereszthivatkozás, hivatkozás-ellenőrzés | minden komponens be- és kikapcsolható, mért javulással |
-| **F6 – Kísérletek** | nov. 28. – dec. 2. | kötelező kísérletek, RAG-triád, bíró-validálás | eredménytáblák és ábrák |
+| **F6 – Kísérletek** ✅ (dec. 1.) | nov. 28. – dec. 2. | kötelező kísérletek, RAG-triád, bíró-validálás | eredménytáblák és ábrák |
 | **F7b – Végleges felület** | dec. 1–3. | teljes UI (hivatkozás-panel, „Hogyan találtam meg?”, kiértékelés-fül), CI | a végleges URL működik |
 | **F8 – Lokális modellek** | ha elérhető az erősebb gép (legkésőbb dec. 3.) | Qwen ~9B / ~14B kiértékelése (E11) | az összehasonlító tábla kész; **opcionális** |
 | **F9 – Lezárás** | dec. 4–7. | README, tanulságok, demóvideó (3 perc), tartalék idő | minden leadandó kész |

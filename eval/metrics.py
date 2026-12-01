@@ -62,6 +62,31 @@ def retrieval_metrics(retrieved: list[str], gold: list[str], ks=(1, 3, 5, 10), l
     return out
 
 
+def coverage_metrics(covers: list[list[str]], gold: list[str], ks=(1, 3, 5, 10),
+                     groups: list[list[str]] | None = None) -> dict:
+    """Retrieval-metrikák olyan chunkokra, amelyek nem a gold egységei (E2: fix/rekurzív ablakok). covers[i]: az i-edik
+    találat által (legalább felerészben) lefedett eredeti chunkok. Egy találat több gold egységet is lefedhet; minden
+    gold egység csak egyszer számít."""
+    f = _key_fn("chunk", groups)
+    g = {f(x) for x in gold}
+    seen, gains = set(), []
+    for cov in covers:
+        new = {f(x) for x in cov} & g - seen
+        gains.append(len(new))
+        seen |= new
+    out = {}
+    for k in ks:
+        found = sum(gains[:k])
+        out[f"hit@{k}"] = float(found > 0)
+        out[f"recall@{k}"] = found / len(g) if g else 0.0
+    first = next((i for i, n in enumerate(gains, 1) if n), None)
+    out["mrr"] = 1.0 / first if first else 0.0
+    dcg = sum(n / math.log2(i + 1) for i, n in enumerate(gains[:10], 1))
+    idcg = sum(1.0 / math.log2(i + 1) for i in range(1, min(len(g), 10) + 1))
+    out["ndcg@10"] = min(dcg / idcg, 1.0) if idcg else 0.0
+    return out
+
+
 def citation_metrics(cited: list[str], gold: list[str], level: str = "chunk",
                      groups: list[list[str]] | None = None) -> dict:
     f = _key_fn(level, groups)

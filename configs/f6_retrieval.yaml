@@ -1,0 +1,30 @@
+# F6 retrieval-kísérletek (eval/ablate.py), mindegyik a végleges folyamat egy-egy elemének változtatásával.
+# Mérés: --split test és --split all (nincs választás, csak abláció). A korpuszváltozatok: scripts/build_variants.py.
+base:
+  rewrite: both
+  rerank: bge-m3
+  rerank_query: llm
+  rerank_candidates: 15
+  min_score: 0.0   # a retrieval-metrikák a szűrés előtti rangsort mérik
+
+configs:
+  # --- E3: kontextusfejléc (ugyanazok a bekezdésalapú chunkok) ---
+  E3 fejléc / dense:            {corpus: "", mode: dense, rewrite: none, rerank: ""}
+  E3 fejléc nélkül / dense:     {corpus: noheader, mode: dense, rewrite: none, rerank: ""}
+  E3 fejléc / bm25:             {corpus: "", mode: bm25, rewrite: none, rerank: ""}
+  E3 fejléc nélkül / bm25:      {corpus: noheader, mode: bm25, rewrite: none, rerank: ""}
+  E3 fejléc / végleges:         {corpus: ""}
+  E3 fejléc nélkül / végleges:  {corpus: noheader}
+  # --- E2: chunkolás (mind fejléc nélkül; az összehasonlítási alap a fejléc nélküli bekezdésalapú) ---
+  E2 fix512 / dense:            {corpus: fixed512, mode: dense, rewrite: none, rerank: ""}
+  E2 rekurzív / dense:          {corpus: recursive, mode: dense, rewrite: none, rerank: ""}
+  E2 fix512 / bm25:             {corpus: fixed512, mode: bm25, rewrite: none, rerank: ""}
+  E2 rekurzív / bm25:           {corpus: recursive, mode: bm25, rewrite: none, rerank: ""}
+  E2 fix512 / végleges:         {corpus: fixed512}
+  E2 rekurzív / végleges:       {corpus: recursive}
+  # --- E10: RRF k (átírás + hibrid, reranker nélkül, ill. vele) ---
+  E10 k=20:                     {rerank: "", rrf_k: 20}
+  E10 k=60:                     {rerank: "", rrf_k: 60}
+  E10 k=100:                    {rerank: "", rrf_k: 100}
+  E10 k=20 + bge:               {rrf_k: 20}
+  E10 k=100 + bge:              {rrf_k: 100}

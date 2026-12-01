@@ -1,0 +1,177 @@
+[
+ {
+  "item": 1,
+  "source": "f5_final_answers_test_qwen",
+  "id": "q043",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza pontosan tartalmazza mindkét feltételt: a tantárgyankénti egyszeri lehetőséget és a teljes képzésre vonatkozó 10%-os kreditlimitet."
+ },
+ {
+  "item": 2,
+  "source": "f5_final_answers_test_qwen",
+  "id": "q040",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválasz lényegét: a kedvezőbb jegy számít, a kredit nem vész el."
+ },
+ {
+  "item": 3,
+  "source": "baseline_answers_test",
+  "id": "q073",
+  "judge": "incorrect",
+  "judge_reason": "A referenciaválasz tartalmazza a késedelmes beadás díját és határidejét, míg a rendszer válasza szerint ezek nem ismerték."
+ },
+ {
+  "item": 4,
+  "source": "f5_final_answers_test_qwen",
+  "id": "q053",
+  "judge": "partial",
+  "judge_reason": "A rendszer válasza tartalmazza a kikérésre vonatkozó határidőt (3 munkanap), de hiányzik belőle a KTB válaszadási határidejére vonatkozó információ (5 nap)."
+ },
+ {
+  "item": 5,
+  "source": "f5_final_answers_test_qwen",
+  "id": "q086",
+  "judge": "correct",
+  "judge_reason": "A rendszer helyesen jelezte, hogy a szabályzatok nem tartalmaznak információt a kérdésre."
+ },
+ {
+  "item": 6,
+  "source": "baseline_answers_test",
+  "id": "q083",
+  "judge": "correct",
+  "judge_reason": "A rendszer helyesen jelzi, hogy a szabályzatok alapján a kérdés nem megválaszolható, ami megegyezik a referenciaválasszal."
+ },
+ {
+  "item": 7,
+  "source": "baseline_answers_test",
+  "id": "q067",
+  "judge": "incorrect",
+  "judge_reason": "A referenciaválasz tartalmazza a pontos adatot (legfeljebb négy félév alapképzésben), míg a rendszer válasza tévesen azt állítja, hogy a források nem tartalmazzák azt."
+ },
+ {
+  "item": 8,
+  "source": "baseline_answers_test",
+  "id": "q024",
+  "judge": "partial",
+  "judge_reason": "A rendszer válasza túlságosan leszűkíti a programkód generálására, és szigorúbb engedélyezési feltételt állít fel a referenciaválasz általánosabb megengedő elvéhez képest."
+ },
+ {
+  "item": 9,
+  "source": "baseline_answers_test",
+  "id": "q049",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza lényegében tartalmazza, hogy nyelvizsga helyett nyelvi kreditek teljesítésével (abszolutórium megszerzésével) lehet záróvizsgázni BSc-n."
+ },
+ {
+  "item": 10,
+  "source": "baseline_answers_test",
+  "id": "q075",
+  "judge": "incorrect",
+  "judge_reason": "A referenciaválasz tartalmazza a záróvizsgára jelentkezés akadályait (tartozások, eszközök vissza nem adása, késedelmes szakdolgozat), de a rendszer azt állítja, hogy a források nem tartalmazzák ezt."
+ },
+ {
+  "item": 11,
+  "source": "baseline_answers_test",
+  "id": "q036",
+  "judge": "incorrect",
+  "judge_reason": "A rendszer azt állítja, hogy nem tudja megválaszolni a kérdést, holott a referenciaválasz tartalmazza a pontozás szempontjait."
+ },
+ {
+  "item": 12,
+  "source": "f5_final_answers_test_qwen",
+  "id": "q058",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza tartalmazza a pontos határidőt és a benyújtási módot, összhangban a referenciaválasszal."
+ },
+ {
+  "item": 13,
+  "source": "f5_final_answers_test_qwen",
+  "id": "q042",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza pontosan tartalmazza a 30 óra / 1 kredit arányt, valamint a törvényi és hallgatói jogviszonyra vonatkozó feltételeket is."
+ },
+ {
+  "item": 14,
+  "source": "baseline_answers_test",
+  "id": "q034",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza szó szerint és tartalmilag is pontosan megegyezik a referenciaválasszal, tartalmazza a passzív félévként való nyilvántartást és a hallgatói jogviszony szünetelését is."
+ },
+ {
+  "item": 15,
+  "source": "baseline_answers_test",
+  "id": "q039",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza teljes mértékben megegyezik a referenciaválasszal, tartalmazza az igennel adott választ és a belföldi együttműködési megállapodás feltételét is."
+ },
+ {
+  "item": 16,
+  "source": "baseline_answers_test",
+  "id": "q050",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválaszban szereplő pontszámokat a hozott átlagra (45 pont) és a vizsgára/előzetes teljesítményre (45 pont)."
+ },
+ {
+  "item": 17,
+  "source": "baseline_answers_test",
+  "id": "q014",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza lényegében és részleteiben is pontosan megegyezik a referenciaválasszal, helyesen tiltja meg az iratkozást, tantárgy- és vizsgajelentkezést hátralék esetén."
+ },
+ {
+  "item": 18,
+  "source": "f5_final_answers_test_qwen",
+  "id": "q044",
+  "judge": "partial",
+  "judge_reason": "A rendszer válasza részben hasznos információt ad a TR-ben való rögzítésről és a kompetenciaegyezésről, de nem nevezi meg egyértelműen, hogy ki (a KKB és a szakfelelős) határozza meg magukat az egyenértékűségeket az új partnerintézménynél."
+ },
+ {
+  "item": 19,
+  "source": "baseline_answers_test",
+  "id": "q016",
+  "judge": "incorrect",
+  "judge_reason": "A referenciaválasz tartalmazza a pontos határidőket, de a rendszer válasza azt állítja, hogy a szabályzat nem tartalmazza ezeket, így helytelen."
+ },
+ {
+  "item": 20,
+  "source": "baseline_answers_test",
+  "id": "q069",
+  "judge": "incorrect",
+  "judge_reason": "A rendszer azt jelezte, hogy a kérdés nem megválaszolható a forrásokból, miközben a referenciaválasz pontos információt tartalmaz a szakdolgozatért járó kreditekről."
+ },
+ {
+  "item": 21,
+  "source": "baseline_answers_test",
+  "id": "q068",
+  "judge": "incorrect",
+  "judge_reason": "A referenciaválasz tartalmazza a pontos időpontot, míg a rendszer válasza szerint nem megválaszolható a kérdés."
+ },
+ {
+  "item": 22,
+  "source": "baseline_answers_test",
+  "id": "q037",
+  "judge": "correct",
+  "judge_reason": "A rendszer válasza pontosan tartalmazza az önköltségi díjat és a térítési díj fajtáit (kollégiumi, szolgáltatási és különeljárási díj), egyezve a referenciaválasszal."
+ },
+ {
+  "item": 23,
+  "source": "baseline_answers_test",
+  "id": "q017",
+  "judge": "incorrect",
+  "judge_reason": "A referenciaválasz tartalmazza a pontos információt (90 kredittel), míg a rendszer válasza szerint a források nem tartalmazzák a választ."
+ },
+ {
+  "item": 24,
+  "source": "f5_final_answers_test_qwen",
+  "id": "q006",
+  "judge": "partial",
+  "judge_reason": "A rendszer helyesen adta meg a kreditet (5), de bizonytalan az ajánlott félév tekintetében (0. és 1. félévet említ a referencia 1. féléve helyett), és kifelejtette az érdemjegy típusát is."
+ },
+ {
+  "item": 25,
+  "source": "baseline_answers_test",
+  "id": "q021",
+  "judge": "incorrect",
+  "judge_reason": "A rendszer válasza ellentmond a referenciaválassznak: a szabályzatok szerint a két év eltelte után is lehetséges a záróvizsga, feltéve, hogy a szakfelelős a szakdolgozatot aktuálisnak fogadja el."
+ }
+]

@@ -82,35 +82,40 @@ def run_retrieval(rag: RAG, qs: list[dict], depth: int = 10) -> list[dict]:
     return rows
 
 
+def score_answer(q: dict, a, context: list[str], queries: dict, judge_models=DEFAULT_JUDGE) -> tuple[dict, bool]:
+    """Egy generált válasz pontozása (bíró + hivatkozás- és absztinencia-metrikák). Visszaadja: (sor, gyorsítótárból jött-e)."""
+    cited = [c.chunk_id for c in a.citations]
+    row = {
+        "id": q["id"], "type": q["type"], "answerable_gold": q["answerable"],
+        "answer": a.answer, "answerable_pred": a.answerable, "model": a.model, "error": a.error,
+        "citations": [asdict(c) for c in a.citations],
+        "context": context,
+        "queries": queries,
+    }
+    j = judge(q, a.answer if not a.error else f"[HIBA] {a.error}", models=judge_models)
+    row.update({"verdict": j["verdict"], "judge_reason": j["reason"], "judge_model": j["judge_model"]})
+    row["correctness"] = VERDICT_SCORE.get(j["verdict"]) if j["verdict"] else None
+    if q["answerable"]:
+        row["false_refusal"] = float(not a.answerable)
+        if cited:
+            row.update(citation_metrics(cited, q["gold_chunk_ids"], groups=q["groups"]))
+            row.update({f"para_{k}": v for k, v in citation_metrics(cited, q["gold_chunk_ids"], level="para", groups=q["groups"]).items()})
+        quotes = [c for c in a.citations if c.quote]
+        row["quote_verified"] = sum(c.verified for c in quotes) / len(quotes) if quotes else None
+        row["context_hit"] = float(any(x.split("#")[0] in {g.split("#")[0] for g in q["gold_chunk_ids"]} for x in context))
+    else:
+        row["abstain_correct"] = float(not a.answerable)
+    print(f"  {q['id']} {q['type']:10s} {j['verdict'] or '??':9s} {a.model.split(':')[-1][:18]:18s} | {q['question'][:60]}", flush=True)
+    return row, bool(a.cached and j["cached"])
+
+
 def run_answers(rag: RAG, qs: list[dict], delay: float, judge_models=DEFAULT_JUDGE) -> list[dict]:
     rows = []
-    for n, q in enumerate(qs, 1):
+    for q in qs:
         res = rag.ask(q["question"])
-        a = res.answer
-        cited = [c.chunk_id for c in a.citations]
-        row = {
-            "id": q["id"], "type": q["type"], "answerable_gold": q["answerable"],
-            "answer": a.answer, "answerable_pred": a.answerable, "model": a.model, "error": a.error,
-            "citations": [asdict(c) for c in a.citations],
-            "context": [h.chunk["chunk_id"] for h in res.hits],
-            "queries": res.queries,
-        }
-        j = judge(q, a.answer if not a.error else f"[HIBA] {a.error}", models=judge_models)
-        row.update({"verdict": j["verdict"], "judge_reason": j["reason"], "judge_model": j["judge_model"]})
-        row["correctness"] = VERDICT_SCORE.get(j["verdict"]) if j["verdict"] else None
-        if q["answerable"]:
-            row["false_refusal"] = float(not a.answerable)
-            if cited:
-                row.update(citation_metrics(cited, q["gold_chunk_ids"], groups=q["groups"]))
-                row.update({f"para_{k}": v for k, v in citation_metrics(cited, q["gold_chunk_ids"], level="para", groups=q["groups"]).items()})
-            quotes = [c for c in a.citations if c.quote]
-            row["quote_verified"] = sum(c.verified for c in quotes) / len(quotes) if quotes else None
-            row["context_hit"] = float(any(x.split("#")[0] in {g.split("#")[0] for g in q["gold_chunk_ids"]} for x in row["context"]))
-        else:
-            row["abstain_correct"] = float(not a.answerable)
+        row, cached = score_answer(q, res.answer, [h.chunk["chunk_id"] for h in res.hits], res.queries, judge_models)
         rows.append(row)
-        print(f"  [{n}/{len(qs)}] {q['id']} {q['type']:10s} {j['verdict'] or '??':9s} | {q['question'][:70]}", flush=True)
-        if not (a.cached and j["cached"]):
+        if not cached:
             time.sleep(delay)
     return rows
 

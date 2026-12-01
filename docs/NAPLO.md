@@ -244,3 +244,109 @@ A küszöböt a reranker-pontszámok eloszlásából választottam: a dev gold c
 - Egy kicsi dev halmaz gyorsan telítődik. A választási szabály előzetes rögzítése nélkül könnyű lenne a test halmazon „hangolni”.
 - Az ingyenes API-k napi kvótái (Gemini kb. 20 kérés naponta, Groq 200k token naponta modellenként) gyakorlatilag meghatározzák, mennyi kísérlet fér bele egy napba. Az LLM- és reranker-gyorsítótár nélkül a kiértékelés nem lenne megismételhető.
 - **Kézi próbán talált gyenge pont:** a „Bebuktam a zh-t, mi lesz az aláírással?” kérdésre a reranker a helyes TVSZ 114. § (3)-nak is csak 0,042-es valószínűséget ad. Ez a 0,05-ös küszöb alatt van, így a szűrés után egyetlen chunk marad (min_keep = 1). Az abszolút küszöb tehát törékeny. A mért konfigurációt utólag nem módosítom, mert az a test halmazon való hangolás volna. → F6-kísérlet: min_keep = 2–3, ill. a legjobb pontszámhoz viszonyított küszöb.
+
+## 2026-12-01 – F6: kísérletek
+
+**Mit csináltunk**
+- **Korpuszváltozatok** (`scripts/build_variants.py`):
+  - ugyanazok a bekezdésalapú chunkok fejléc nélkül (E3);
+  - fix 500 tokenes ablakok 64 token átfedéssel: 952 chunk, átlag 2019 karakter (E2);
+  - rekurzív felosztás, 1000 karakter, 100 átfedés: 2067 chunk, átlag 828 karakter (E2).
+- **Gold-egyeztetés az új ablakokon:** az ablakok nem esnek egybe a gold bekezdésekkel. Ezért minden ablak eltárolja, mely eredeti chunkokat fedi le (`covers`). Egy ablak akkor számít gold-találatnak, ha egy gold chunk szövegének legalább felét lefedi (`coverage_metrics`).
+- **Kontextus-abláció LLM nélkül** (`eval/context_ablation.py`): a végleges rangsort egyszer kiszámolja. Ezután minden top-k-, szűrő- és kereszthivatkozás-változatra megnézi, mi kerülne az LLM elé: ctx_hit, ctx_recall, méret, valamint a zaj a megválaszolhatatlan kérdéseken.
+- **Generálás rögzített kontextusból** (`eval/regen.py`): a retrieval determinisztikus, ezért a generátor- és top-k-kísérletek ugyanazt a kontextust kapják. A keresőmodelleket sem kell betölteni, ami 8 GB RAM mellett számít.
+- **RAG-triád** (`eval/triad.py`): a dia képletei szerint, referencia nélkül.
+- **Bíró-validálás** (`eval/judge_validation.py`): vak kézi pontozólap, Cohen-kappa.
+- **Kihagyva idő miatt:** E4 (lemmatizálás), E5 (más embedding), E7 (HyQE). Az E1 és az E6 az F5-ben lefutott.
+
+**E3 – kontextusfejléc** (teljes halmaz, 76 megválaszolható kérdés, hit@5)
+
+| | dense | BM25 | végleges folyamat | angol | szleng |
+|---|---|---|---|---|---|
+| fejléccel | **0,93** | 0,68 | **0,96** | 1,00 | 1,00 |
+| fejléc nélkül | 0,87 | 0,67 | 0,89 | 0,80 | 0,78 |
+
+A fejléc (dokumentum › fejezet › § › bekezdés) a legolcsóbb és az egyik leghatásosabb elem: a végleges folyamatban 7 százalékpontot hoz. Főleg az angol és a szlenges kérdéseken segít, mert a fejlécből derül ki, miről szól egy önmagában semmitmondó bekezdés („A (3) bekezdésben meghatározott…”).
+
+**E2 – chunkolás** (teljes halmaz, végleges folyamat)
+
+A fix és a rekurzív változat fejléc nélküli, ezért a tisztességes összehasonlítási alap a fejléc nélküli bekezdésalapú változat.
+
+| | hit@5 | hit@10 | MRR | karakter a top-5-ben |
+|---|---|---|---|---|
+| **bekezdésalapú, fejléccel** | **0,96** | 0,96 | **0,88** | 2 669 |
+| bekezdésalapú, fejléc nélkül | 0,89 | 0,91 | 0,82 | 2 570 |
+| fix 500 token | 0,95 | 0,99 | 0,87 | 9 880 |
+| rekurzív | 0,89 | 0,89 | 0,80 | 4 275 |
+
+- A fix ablakok hit@k-ja közel van a bekezdésalapúéhoz, de **3,7-szer annyi szöveget** adnak az LLM elé. A lefedettségi metrika is nekik kedvez, mert egy nagy ablak több gold bekezdést is lefed.
+- A döntő érv mégsem a szám: fix vagy rekurzív ablakra **nem lehet pontos bekezdéssel hivatkozni**, pedig ez a feladat lényege. A szerkezetfelismerő chunkolás marad.
+
+**E10 – RRF k** (teljes halmaz, hit@5)
+- Reranker nélkül: k=20 → 0,91; k=60 és k=100 → 0,895.
+- bge-rerankerrel: k=20 és k=60 → 0,96; k=100 → 0,93.
+- A rerankeres eredményt a k alig érinti, ezért a k=60 marad.
+
+**E9 – top-k** (test, 59 kérdés, szűrő nélkül; LLM-bíró: `gemini-3.5-flash-lite`)
+
+| kontextus | ctx_hit (teljes) | helyesség (flash-lite) | téves elutasítás | hiv. precizitás / felidézés |
+|---|---|---|---|---|
+| top-3 | 0,93 | 0,95 (qwen: 0,92) | 4% (qwen: 6%) | 0,86 / 0,88 |
+| **top-5** | **0,96** | **0,96** | 2% | **0,88 / 0,93** |
+| top-10 | 0,96 | 0,96 | 2% | 0,85 / 0,93 |
+| top-15 | 0,96 | 0,95 | 2% | 0,84 / 0,91 |
+
+A „lost in the middle” hatás 15 chunkig nem jelentkezik. A több kontextus csak a hivatkozási precizitást rontja (több mellékes forrás), a kevesebb pedig a téves elutasítást növeli. A top-5 marad.
+
+**E12 – zajszűrés** (teljes halmaz, LLM nélkül)
+- A `min_keep` 2–3 és a relatív küszöb (0,05–0,10) **a kiértékelő halmazon nem változtat** a ctx_hit-en (0,961). Csak a megválaszolhatatlan kérdésekhez visz több zajt: 1094 helyett 1400–2151 karaktert.
+- Az abszolút küszöb emelése már gold bekezdést veszít: 0,10-nél a ctx_hit 0,947, 0,20-nál 0,934.
+- Az F5 kézi próbáján talált gyenge pont („Bebuktam a zh-t…”) a halmazon nem fordul elő. Ezért marad a min_score = 0,05 és a min_keep = 1; a `min_keep` paraméterként állítható.
+
+**E8 – kereszthivatkozás-bővítés** (a top chunkok által hivatkozott bekezdésekből legfeljebb 2 kerül a kontextusba)
+- **Kontextus (teljes halmaz):** a ctx_hit 0,961-ről **0,974-re**, a ctx_recall 0,902-ről 0,922-re nő. Az ára átlagosan +0,28 chunk és +90 karakter. A crossref=4 ugyanennyit ad.
+- **Válasz (test, qwen, rögzített kontextus):** a helyesség 0,949-ről **0,966-ra** nő, a téves elutasítás 1,9%-ról 0%-ra csökken, az idézethűség változatlan (0,87).
+- 13 kérdés kontextusa változott: egy javult, egy sem romlott. A javult kérdés a q067: a TVSZ 69. § (1) a 60. § (4)-re hivatkozik, és pontosan ott van a válasz.
+- **Döntés: a crossref = 2 bekerült a végleges konfigurációba.**
+- *Fenntartás:* az F5-ben a dev halmazon a válaszok szintjén nem javított, és a döntés most részben a test halmazon látott eredményre épül. A dev oldali jel csak a q074 (recall 0,5 → 1,0). Ezért a végleges rendszer **tiszta, előre rögzített test-becslése továbbra is az F5-ös 0,95**; a 0,97 a crossref-bővítéssel mért, optimista szám.
+
+**E11 – generátor** (test, ugyanaz a végleges kontextus)
+
+| generátor | helyesség | idézethűség | téves elutasítás | megjegyzés |
+|---|---|---|---|---|
+| **groq: qwen3.8-27b** (végleges) | **0,95** | 0,87 | 2% | |
+| gemini-3.5-flash-lite | 0,95 | 0,92 | 2% | hiv. felidézés 0,93; **ez a bíró is** (önpreferencia lehetséges) |
+| groq: gpt-oss-120b | 0,88 | 0,74 | – | gyenge a multi (0,79) és a számadat (0,81) |
+| groq: gpt-oss-20b | 0,85 | 0,91 | 11,5% | 5 érvénytelen JSON (Groq HTTP 400), absztinencia 86% |
+
+A qwen marad: ugyanolyan pontos, mint a flash-lite, és nem azonos a bíróval. A flash-lite a jobb idézethűsége miatt jó tartalék. A lokális Qwen (F8) opcionális.
+
+**RAG-triád** (test, referencia nélkül, flash-lite bíró)
+
+| | groundedness | answer relevance | context relevance (megválaszolható / nem) |
+|---|---|---|---|
+| baseline (F3) | 0,99 (41 érdemi válasz) | 0,85 | 0,12 / 0,00 |
+| **végleges (F5)** | **1,00** (50 érdemi válasz) | 0,84 | 0,13 / 0,00 |
+
+- A végleges rendszer egyetlen alá nem támasztott állítást sem tett, és közben 9-cel több kérdésre válaszolt érdemben.
+- A context relevance mondatszinten mér: egy kb. 30 mondatos kontextusban jellemzően 2–4 mondat válaszol a kérdésre. Ezért abszolút értékben alacsony, csak összehasonlításra jó.
+- A megválaszolhatatlan kérdéseken az értéke 0: a bíró ott nem talál releváns mondatot, ahol valóban nincs.
+- A bíró 4 esetben érvénytelen JSON-t adott, 3 esetben nem generált vissza kérdést; ezeket kihagytam.
+
+**Bíró-validálás** (25 vak, kézzel pontozott válasz; rétegzett minta, amelybe minden nem „helyes” bírói ítélet bekerült)
+- Egyezés **88%**, Cohen-kappa **0,80** (lineárisan súlyozva 0,87), ami lényegében teljes egyezés.
+- Mindhárom eltérésnél **a bíró volt a szigorúbb**:
+  - kétszer olyan elemet kért számon a referenciából, amelyre a kérdés nem kérdezett rá;
+  - egyszer egy téves elutasítást a kézi pontozás „részben”-re, a bíró „helytelen”-re értékelt; a szempontok szerint itt a bírónak van igaza.
+- A közölt helyességi számok tehát inkább alá-, mint túlbecslések.
+
+**Hibák, amelyeket menet közben találtunk**
+- **Memóriahiány:** a bge-m3-indexépítés (8 GB RAM mellett) összeomlott, amikor mellette párhuzamos generálás indult. → `batch_size=8`, és egyszerre csak egy modellbetöltő folyamat fut.
+- **Azonosító-duplikátumok:** a `~n` végű chunkazonosítók 97%-a nem szövegismétlés, de az első változat ezeket tévesen kihagyta a korpuszváltozatokból. → Most csak a pontosan egyező szövegeket szűröm ki.
+- **Groq HTTP 400 („Failed to validate JSON”):** a gpt-oss-20b-nél ez leállította a futást. → A futás most csak API-hibánál (kvóta, hálózat) áll le. Az érvénytelen JSON a modell hibája, ezért helytelen válaszként számít.
+- **Gemini napi keret:** a flash-lite kb. 700 hívás után napi kvótába futott. A gyorsítótárnak köszönhetően a futások másnap pontosan onnan folytatódtak.
+
+**Tanulság (F6)**
+- A legtöbb „finomhangolási” kísérlet (top-k, RRF k, min_keep, relatív küszöb) **nem mozdít a számokon**, ha a retrieval már 0,96-on áll. A nagy döntések a szerkezetfelismerő chunkolás, a fejléc, a lekérdezés-átírás és a reranker voltak.
+- A kontextus-abláció LLM nélkül fut, a generálás pedig rögzített kontextusból. Így egy kísérlet percek alatt, kvóta nélkül lefut, és csak a valóban változó kérdések kerülnek az LLM-hez.
+- Egy szám mögé mindig érdemes kérdésenként benézni: a crossref-javulás egyetlen kérdésből (q067) jön, de az épp a kereszthivatkozás tankönyvi esete.

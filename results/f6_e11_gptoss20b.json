@@ -1,0 +1,2310 @@
+{
+ "name": "f6_e11_gptoss20b",
+ "split": "test",
+ "date": "2026-11-29T09:54:28",
+ "source": {
+  "from": "f5_final_answers_test_qwen.json",
+  "variant": null
+ },
+ "models": [
+  "groq:openai/gpt-oss-20b"
+ ],
+ "judge": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "runs": {
+  "regen": {
+   "answer_summary": {
+    "correctness": 0.8475,
+    "false_refusal": 0.1154,
+    "cit_precision": 0.8913,
+    "cit_recall": 0.9457,
+    "para_cit_precision": 0.9094,
+    "para_cit_recall": 0.9565,
+    "quote_verified": 0.9058,
+    "context_hit": 0.9615,
+    "abstain_correct": 0.8571,
+    "verdicts": {
+     "correct": 48,
+     "partial": 4,
+     "incorrect": 7,
+     "null": 0
+    },
+    "by_type": {
+     "curriculum": {
+      "correctness": 0.875
+     },
+     "english": {
+      "correctness": 1.0
+     },
+     "fact": {
+      "correctness": 0.7667
+     },
+     "multi": {
+      "correctness": 0.7143
+     },
+     "numeric": {
+      "correctness": 0.8462
+     },
+     "slang": {
+      "correctness": 0.9167
+     },
+     "unanswerable": {
+      "correctness": 1.0
+     }
+    },
+    "models_used": {
+     "": 5,
+     "groq:openai/gpt-oss-20b": 54
+    },
+    "completed": "59/59",
+    "model_errors": 5
+   },
+   "answer_rows": [
+    {
+     "id": "q002",
+     "type": "curriculum",
+     "answerable_gold": true,
+     "answer": "A Rendszerelmélet (VIHVAD00) 5 kredit, ajánlott félév: őszi félévben meghirdetve.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "kp_bsc_info:targy:VIHVAD00",
+       "citation": "Mérnökinformatikus BSc képzési program – mintatanterv: VIHVAD00 Rendszerelmélet",
+       "quote": "Kredit: 5. Típus: jelenléti. Tanszék: HVT. Tantárgycsoport: Összesítés.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S1",
+       "chunk_id": "kp_bsc_info:targy:VIHVAD00",
+       "citation": "Mérnökinformatikus BSc képzési program – mintatanterv: VIHVAD00 Rendszerelmélet",
+       "quote": "Ajánlott félév: őszi félévben meghirdetve.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "kp_bsc_info:targy:VIHVAD00",
+      "kp_bsc_info:s-a-mobilitási-ablak-féléve-7-félév",
+      "kp_bsc_info:targy:VIMIAD03"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmazza a kreditszámot és a meghirdetés félévét is, összhangban a referenciaválasszal.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q003",
+     "type": "curriculum",
+     "answerable_gold": true,
+     "answer": "Az Orvosbiológiai sz.gépes gyak. tantárgyat a BME Villamosmérnöki és Informatikai Kar Egészségügyi mérnöki MSc programjában a 3. félévre ajánlják felvenni. [Egészségügyi mérnöki MSc képzési program – mintatanterv: Orvosbiológiai sz.gépes gyak.][Egészségügyi mérnöki MSc képzési program – mintatanterv: Orvosbiológiai sz.gépes gyak.]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "kp_msc_eum:targy:orvosbiológiai-sz-gépes-gyak~2",
+       "citation": "Egészségügyi mérnöki MSc képzési program – mintatanterv: Orvosbiológiai sz.gépes gyak.",
+       "quote": "Ajánlott félév: 3.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "kp_msc_eum:targy:orvosbiológiai-sz-gépes-gyak",
+       "citation": "Egészségügyi mérnöki MSc képzési program – mintatanterv: Orvosbiológiai sz.gépes gyak.",
+       "quote": "Ajánlott félév: 3.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "kp_msc_eum:targy:orvosbiológiai-sz-gépes-gyak~2",
+      "kp_msc_eum:targy:orvosbiológiai-sz-gépes-gyak",
+      "kp_msc_eum:s-2-4-5-specializációk#2",
+      "kp_msc_eum:targy:orvosbiológiai-méréstechnika",
+      "kp_msc_eum:s-2-a-képzés-tartalma-sajátosságai-és-köve#2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmilag pontosan megegyezik a referenciaválasszal, a 3. félévet jelöli meg.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q004",
+     "type": "curriculum",
+     "answerable_gold": true,
+     "answer": "A „Komplex űrberendezések fejlesztésének koordinálása” tárgyat az első félévre javasolt felvenni, és 3 kreditet kap belőle. [Űrmérnök MSc képzési program – mintatanterv: Komplex űrberendezések fejlesztésének koordinálása][Űrmérnök MSc képzési program – mintatanterv: Komplex űrberendezések fejlesztésének koordinálása]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "kp_msc_urm:targy:komplex-űrberendezések-fejlesztésének-ko~2",
+       "citation": "Űrmérnök MSc képzési program – mintatanterv: Komplex űrberendezések fejlesztésének koordinálása",
+       "quote": "Ajánlott félév: 1. Heti óraszám: 1 előadás, 1 gyakorlat, 0 laboratórium. Kredit: 3.",
+       "quote_score": 91.56626506024097,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "kp_msc_urm:targy:komplex-űrberendezések-fejlesztésének-ko",
+       "citation": "Űrmérnök MSc képzési program – mintatanterv: Komplex űrberendezések fejlesztésének koordinálása",
+       "quote": "Ajánlott félév: 1. Heti óraszám: 1 előadás, 1 gyakorlat, 0 laboratórium. Kredit: 3.",
+       "quote_score": 91.56626506024097,
+       "verified": true
+      }
+     ],
+     "context": [
+      "kp_msc_urm:targy:komplex-űrberendezések-fejlesztésének-ko~2",
+      "kp_msc_urm:targy:komplex-űrberendezések-fejlesztésének-ko",
+      "kp_msc_urm:targy:diplomatervezés",
+      "kp_msc_urm:targy:projektlaboratórium~2",
+      "kp_msc_urm:targy:űrkutatás-és-űrtechnológia~2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválaszban szereplő félévet és kreditszámot.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q006",
+     "type": "curriculum",
+     "answerable_gold": true,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "",
+     "error": "minden modell sikertelen:\ngroq:openai/gpt-oss-20b: HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+     "citations": [],
+     "context": [
+      "kp_msc_vill:targy:önálló-laboratórium",
+      "kp_msc_vill:targy:önálló-laboratórium~2",
+      "kp_msc_vill:targy:választható-term-tud-tantárgy",
+      "kp_msc_vill:targy:szabadon-választható-tantárgy~6",
+      "kp_msc_vill:targy:szabadon-választható-tantárgy~5"
+     ],
+     "queries": {},
+     "verdict": "incorrect",
+     "judge_reason": "A rendszer nem adott választ a kérdésre, hibaüzenet miatt sikertelen volt.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.0,
+     "false_refusal": 1.0,
+     "quote_verified": null,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q007",
+     "type": "curriculum",
+     "answerable_gold": true,
+     "answer": "A TEMIBSVANL1-00 Analízis 1 informatikusoknak 8 kreditpontot ér, és az első félévre javasolt felvenni.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "kp_bsc_info:targy:TEMIBSVANL1-00",
+       "citation": "Mérnökinformatikus BSc képzési program – mintatanterv: TEMIBSVANL1-00 Analízis 1 informatikusoknak",
+       "quote": "Kredit: 8.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S1",
+       "chunk_id": "kp_bsc_info:targy:TEMIBSVANL1-00",
+       "citation": "Mérnökinformatikus BSc képzési program – mintatanterv: TEMIBSVANL1-00 Analízis 1 informatikusoknak",
+       "quote": "Ajánlott félév: 1.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "kp_bsc_info:targy:TEMIBSVANL1-00",
+      "kp_bsc_info:targy:TE90AX57"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a kreditpontok számát és a félévre vonatkozó javaslatot is, megegyezve a referenciaválasszal.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q008",
+     "type": "curriculum",
+     "answerable_gold": true,
+     "answer": "A VITMAB05 Infokommunikáció tárgy 6 kreditpontot ér a Villamosmérnöki BSc programban [Villamosmérnöki BSc képzési program – mintatanterv: VITMAB05 Infokommunikáció].",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "kp_bsc_vill:targy:VITMAB05",
+       "citation": "Villamosmérnöki BSc képzési program – mintatanterv: VITMAB05 Infokommunikáció",
+       "quote": "Kredit: 6.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "kp_bsc_vill:targy:VITMAB05",
+      "kp_bsc_vill:targy:VITMAC10",
+      "kp_bsc_vill:targy:VITMAC09",
+      "kp_bsc_vill:p3~23",
+      "kp_bsc_vill:targy:VIIIAB09"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan egyezik a referenciaválasszal, megadva a helyes 6 kredites értéket.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q009",
+     "type": "curriculum",
+     "answerable_gold": true,
+     "answer": "A programozás alapjai 2 (VIAUAA01) 6 kreditpontot ad a Villamosmérnöki BSc képzésben, és a 2. félévre ajánlott felvenni.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "kp_bsc_vill:targy:VIAUAA01",
+       "citation": "Villamosmérnöki BSc képzési program – mintatanterv: VIAUAA01 A programozás alapjai 2",
+       "quote": "Ajánlott félév: 2.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S1",
+       "chunk_id": "kp_bsc_vill:targy:VIAUAA01",
+       "citation": "Villamosmérnöki BSc képzési program – mintatanterv: VIAUAA01 A programozás alapjai 2",
+       "quote": "Kredit: 6.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "kp_bsc_vill:targy:VIAUAA01",
+      "kp_bsc_vill:targy:VIHIAA01",
+      "kp_bsc_info:targy:VIIIAA03",
+      "kp_bsc_vill:targy:VIAUAC11",
+      "kp_bsc_vill:targy:VIAUAC10"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a kreditpontok számát és az ajánlott félévet a referenciaválasznak megfelelően.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q011",
+     "type": "curriculum",
+     "answerable_gold": true,
+     "answer": "Az IT architektúrák tantárgy 4 kreditért jár, és a követelmény a gyakorlati jegy (félévközi érdemjegy). [Gazdaságinformatikus BSc képzési program – mintatanterv: IT architektúrák]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "kp_bsc_gain:targy:it-architektúrák",
+       "citation": "Gazdaságinformatikus BSc képzési program – mintatanterv: IT architektúrák",
+       "quote": "Kredit: 4. Követelmény: gyakorlati jegy (félévközi érdemjegy) (gyj).",
+       "quote_score": 91.17647058823529,
+       "verified": true
+      }
+     ],
+     "context": [
+      "kp_bsc_gain:targy:it-architektúrák",
+      "kp_bsc_gain:targy:it-biztonság",
+      "kp_bsc_gain:p6",
+      "kp_bsc_gain:p11",
+      "kp_bsc_gain:targy:specializáció-tantárgy-3-választható-a-b"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a kreditértéket (4 kredit) és a teljesítés típusát (gyakorlati jegy/fél\\u00evközi érdemjegy) a referenciaválasznak megfelelően.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q014",
+     "type": "english",
+     "answerable_gold": true,
+     "answer": "No, you cannot enroll in a new semester, register for courses, or sign up for exams if you have overdue tuition payments.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:52:8",
+       "citation": "TVSZ 52. § (8)",
+       "quote": "nem iratkozhat be, nem jelentkezhet be aktív félévre, nem vehet fel tantárgyat, nem vehet fel kurzust, nem jelentkezhet vizsgára (szigorlatra)",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:52:8",
+      "tvsz:56:7",
+      "tvsz:57:1"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza lényegében és tartalmazott információiban teljesen megegyezik a referenciaválasszal.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q016",
+     "type": "english",
+     "answerable_gold": true,
+     "answer": "The Faculty completes the assignment of students to companies within ten working days after the last day of the spring exam period, and informs students, companies and departments electronically within an additional three working days.[BProf kooperatív képzés 7. § (9)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_bprof_kooperativ:7:9",
+       "citation": "BProf kooperatív képzés 7. § (9)",
+       "quote": "A Kar a besorolást a tavaszi vizsgaidőszak utolsó napját követő tíz munkanapon belül végrehajtja, és az eredményről további három munkanapon belül elektronikus úton tájékoztatja a hallgatókat",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_bprof_kooperativ:7:9",
+      "vik_bprof_kooperativ:5:1",
+      "vik_bprof_kooperativ:4:3",
+      "vik_bprof_kooperativ:6:1",
+      "vik_bprof_kooperativ:7:1"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválaszban szereplő határidőket és információkat.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q017",
+     "type": "english",
+     "answerable_gold": true,
+     "answer": "A BProf specializációs rangsorátlag a megszerzett érdemjegyek kreditekkel súlyozott összegét 90 kredittel osztva számítják ki. [BProf specializációválasztási szabályzat 3. § (2)][Üzemmérnök-informatikus BProf képzési program 2. pont – 2.7.1. A specializációk közötti választás részletes szabályai]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_bprof_specval:3:2",
+       "citation": "BProf specializációválasztási szabályzat 3. § (2)",
+       "quote": "A számítás módja a megszerzett érdemjegyek kreditekkel súlyozott összege osztva 90 kredittel, azaz olyan súlyozott átlag, amelyben a hiányzó tantárgyak 0 értékkel szerepelnek.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "kp_bprof_uzinfo:p2~5",
+       "citation": "Üzemmérnök-informatikus BProf képzési program 2. pont – 2.7.1. A specializációk közötti választás részletes szabályai",
+       "quote": "A számítás módja a megszerzett érdemjegyek kreditekkel súlyozott összege osztva a 3. félév végéig mintatanterv szerint megszerezhető kreditek számával.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_bprof_specval:3:2",
+      "kp_bprof_uzinfo:p2~5",
+      "vik_bsc_specval:3:4",
+      "kp_bsc_gain:p2~13",
+      "kp_bsc_info:p2~9#1"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza, hogy a kreditekkel súlyozott összeget 90 kredittel osztják, ami megegyezik a referenciaválasz lényegi tartalmával.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q018",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "A felvételi pontszámításban a Jelek és rendszerek tantárgyat 1/3 arányban súlyozzák.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_bsc_zv_msc_felveteli:p5",
+       "citation": "BSc ZV – MSc felvételi 5. pont – FELVÉTELI PONTOZÁSI RENDSZER",
+       "quote": "Jelek és rendszerek 2. tantárgy 1/3 súllyal",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_bsc_zv_msc_felveteli:p5",
+      "kp_bsc_vill:targy:VIHVAA03",
+      "kp_bsc_vill:targy:VIHVAB02",
+      "kp_bsc_vill:p2~13",
+      "vik_bsc_zv_msc_felveteli:p10"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválasz lényegi információját (1/3 arányban súlyozzák).",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q020",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "A szakdolgozatban generált MI‑al készített képek vagy grafikonok esetén a generált tartalomra hivatkozást kell tenni, és a használatot a nyilatkozatban is fel kell tüntetni. A grafikonoknál a hivatkozás kötelező, a dokumentum érintett részeinek beazonosításával együtt. [MI-használati irányelvek – Szövegblokkok létrehozása][MI-használati irányelvek – Hallgatóknak]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S2",
+       "chunk_id": "vik_mi_hasznalat:s10",
+       "citation": "MI-használati irányelvek – Szövegblokkok létrehozása",
+       "quote": "A generatív MI által generált grafikonoknál nem maradhat el a hivatkozás, és ezt a használatot a nyilatkozatban is fel kell tüntetni a dokumentum érintett részeinek beazonosításával.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S1",
+       "chunk_id": "vik_mi_hasznalat:s17",
+       "citation": "MI-használati irányelvek – Hallgatóknak",
+       "quote": "A generatív MI (szakmai) válasza a beadandóban is megjelenhet, azt azonban megfelelően idézni, vagy a nyilatkozatban jelezni kell.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_mi_hasznalat:s17",
+      "vik_mi_hasznalat:s10",
+      "vik_mi_hasznalat:s15",
+      "vik_mi_hasznalat:s5#1",
+      "vik_mi_hasznalat:s5#2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza lényegében tartalmazza a referenciaválasz összes fontos elemét: a hivatkozási kötelezettséget, az MI alkalmazás jelölését, valamint a nyilatkozatban történő feltüntetést is.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 0.5,
+     "cit_recall": 1.0,
+     "para_cit_precision": 0.5,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q021",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "Nem, a végbizonyítvány kiállításától számított második év eltelte után záróvizsgát csak akkor teheted, ha a szakdolgozat témája aktuális; ha a téma korszerűtlen, új szakdolgozatot kell készíteni. Ha több mint két év telt el, a záróvizsga nem letehető a régi szakdolgozattal [TVSZ 149. § (3)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S4",
+       "chunk_id": "tvsz:149:3",
+       "citation": "TVSZ 149. § (3)",
+       "quote": "A végbizonyítvány kiállításától számított második év eltelte után záróvizsga akkor tehető, ha a szakfelelős … a szakdolgozat (diplomaterv, diplomamunka) témáját aktuálisnak elfogadja. A korszerűtlennek minősített téma esetén a záróvizsgára jelentkezőnek új szakdolgozatot kell készíteni.",
+       "quote_score": 74.27466150870406,
+       "verified": false
+      }
+     ],
+     "context": [
+      "vik_msc_zv:tvsz149:3",
+      "vik_bprof_zv:tvsz149:3",
+      "vik_bsc_zv:tvsz149:3",
+      "tvsz:149:3",
+      "vik_msc_zv:tvsz149:2"
+     ],
+     "queries": {},
+     "verdict": "partial",
+     "judge_reason": "A rendszer válasza részben ellentmondásos: először azt írja, hogy a téma aktualitása esetén megtehető, majd a végén azt állítja, hogy több mint két év eltelte után a záróvizsga nem letehető a régi szakdolgozattal.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.5,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 0.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q024",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "Igen, de a tantárgy oktatójának kifejezetten engedélyeznie kell, a generált kódot meg kell jelölni és a nyilatkozaton tételesen szerepeltetni. Az asszisztív, kód-predikció alapú modelleket hivatkozás és jelölés nélkül szabadon felhasználhatók.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S2",
+       "chunk_id": "vik_mi_hasznalat:s7",
+       "citation": "MI-használati irányelvek – Programkód generálás",
+       "quote": "Ezek használatát a tantárgy oktatójának kifejezetten engedélyeznie kell, a generált kódokat meg kell jelölni és a nyilatkozaton is szükséges tételesen szerepeltetni.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_mi_hasznalat:s21",
+      "vik_mi_hasznalat:s7"
+     ],
+     "queries": {},
+     "verdict": "partial",
+     "judge_reason": "A rendszer válasza részben fedi a valóságot, de túlzóan szigorú feltételt szab azzal, hogy az oktató kifejezett engedélyét követeli meg, miközben a szabályzat szerint alapvetően megengedett az etikus használat, és csak kétség esetén kell kérdezni.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.5,
+     "false_refusal": 0.0,
+     "cit_precision": 0.0,
+     "cit_recall": 0.0,
+     "para_cit_precision": 0.0,
+     "para_cit_recall": 0.0,
+     "quote_verified": 1.0,
+     "context_hit": 0.0
+    },
+    {
+     "id": "q025",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "Az oklevél eredményét a 0,5×ZT+0,5×TÁ kifejezéssel határozzák meg, ha a szak képzési programja nem írja elő szigorlat letételét és szakdolgozat (diplomamunka) készítését. [TVSZ 160. § (2a)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:160:2a",
+       "citation": "TVSZ 160. § (2a)",
+       "quote": "Amennyiben a szak képzési programja nem írja elő szigorlat letételét és szakdolgozat (diplomamunka) készítését, úgy az oklevéleredményt a 0,5×ZT+0,5×TÁ kifejezéssel kell meghatározni.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:160:2a",
+      "vik_msc_zv:tvsz160:2",
+      "vik_bprof_zv:tvsz160:2",
+      "vik_bsc_zv:tvsz160:2",
+      "tvsz:160:2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmilag pontosan megegyezik a referenciaválasszal, megadva a helyes képletet.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q027",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "A méltányossági kérelmet a KTB (Központi Tanulmányi Bizottság) döntésével bírálja el és hoz határozatot. [TVSZ 215. § (2)][TVSZ 214. § (4)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:215:2",
+       "citation": "TVSZ 215. § (2)",
+       "quote": "A méltányossági kérelmet a KTB kivételes sürgős eljárásban, nyolc napon belül bírálja el és hoz határozatot.",
+       "quote_score": 99.53488372093024,
+       "verified": true
+      },
+      {
+       "source": "S4",
+       "chunk_id": "tvsz:214:4",
+       "citation": "TVSZ 214. § (4)",
+       "quote": "A KTB méltányosságból dönthet úgy, hogy a 64. § (1) bekezdés c)–g) pontjában előírt feltételek közül legfeljebb egy esetében a kérelmezőt mentesíti.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:215:2",
+      "tvsz:215:1",
+      "tvsz:216/C:8",
+      "tvsz:214:4",
+      "tvsz:229:1"
+     ],
+     "queries": {},
+     "verdict": "partial",
+     "judge_reason": "A rendszer megnevezte a KTB-t, de a betűszót hibásan oldotta fel (Központi Tanulmányi Bizottság helyett Kari Tanulmányi Bizottság a helyes), ami félrevezető lehet.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.5,
+     "false_refusal": 0.0,
+     "cit_precision": 0.5,
+     "cit_recall": 0.5,
+     "para_cit_precision": 0.5,
+     "para_cit_recall": 0.5,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q028",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "A hallgató feladatait a konzulens és a témavezető közösen határozza meg, míg az eredmények értékeléséért is a konzulens és a témavezető együttesen felelnek. [BProf kooperatív képzés 8. § (5)][Üzemmérnök-informatikus BProf képzési program 2. pont – 2.5.3. Szakmai gyakorlat]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_bprof_kooperativ:8:5",
+       "citation": "BProf kooperatív képzés 8. § (5)",
+       "quote": "a hallgató feladatait a konzulens és a témavezető közösen jelöli ki, ... az értékelés pedig ugyancsak konzulens és témavezető együttes felelőssége.",
+       "quote_score": 78.43137254901961,
+       "verified": false
+      },
+      {
+       "source": "S5",
+       "chunk_id": "kp_bprof_uzinfo:p2~2",
+       "citation": "Üzemmérnök-informatikus BProf képzési program 2. pont – 2.5.3. Szakmai gyakorlat",
+       "quote": "A kooperatív képzés során elvégzendő munkákat a tanszéki témavezető és a gyakorlóhelyi konzulens közösen állítják össze... a vállalati konzulens és a témavezető közösen értékeli a hallgató munkáját.",
+       "quote_score": 76.26262626262627,
+       "verified": false
+      }
+     ],
+     "context": [
+      "vik_bprof_kooperativ:8:5",
+      "vik_bprof_kooperativ:4:2",
+      "vik_bprof_kooperativ:4:4",
+      "vik_bprof_kooperativ:3:1",
+      "kp_bprof_uzinfo:p2~2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza teljes mértékben tartalmazza és megerősíti a referenciaválasz lényegi információit.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 0.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q031",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "",
+     "error": "minden modell sikertelen:\ngroq:openai/gpt-oss-20b: HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+     "citations": [],
+     "context": [
+      "tvsz:147:6",
+      "tvsz:147:2",
+      "tvsz:147:3",
+      "tvsz:147:5",
+      "tvsz:147:1"
+     ],
+     "queries": {},
+     "verdict": "incorrect",
+     "judge_reason": "A rendszer hiba miatt nem adott választ a kérdésre.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.0,
+     "false_refusal": 1.0,
+     "quote_verified": null,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q032",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "Az előadásokon való jelenlét csak akkor kötelező, ha a tantárgykövetelmény előírja; általában nem kötelező, de a kurzusban megadható, hogy legfeljebb a foglalkozások összóraszámának 70%-án való jelenlét legyen feltétel.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:105:2",
+       "citation": "TVSZ 105. § (2)",
+       "quote": "Az előadások a képzési folyamat szerves részét képezik, így az Egyetem a hallgatóktól elvárja az azokon való jelenlétet. Az előadás típusú tanulmányi foglalkozásokon a jelenlét csak akkor kötelező, ha ezt a tantárgykövetelmény előírja.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "tvsz:105:3",
+       "citation": "TVSZ 105. § (3)",
+       "quote": "Előadás esetén legfeljebb a foglalkozások összóraszámának hetven százalékán való jelenlét írható elő feltételként. Amely előadáson nem volt jelenlét ellenőrzés, azon alkalmat úgy kell tekinteni, hogy a hallgató jelen volt.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:105:2",
+      "tvsz:105:3",
+      "tvsz:104:1",
+      "tvsz:105:1",
+      "tvsz:231#22"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza lényegében megegyezik a referenciaválasszal, helyesen jelzi a tantárgykövetelmény feltételét és a legfeljebb 70%-os korlátot.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q034",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "Ha a regisztrációs időszak végéig nem jelentkezik a hallgató, a félévet passzív félévként nyilvántartják, a jogviszony szünetel, és ha harmadik alkalommal is nem jelentkezik, az Egyetem elbocsáthatja. Pótbeiratkozás lehetséges a második oktatási héten aktív státusszal, vagy a harmadik héttől a megadott határidőig passzív státusszal.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:57:3",
+       "citation": "TVSZ 57. § (3)",
+       "quote": "ha a hallgató ... a regisztrációs időszak végéig nem tesz eleget, az adott félévet passzív félévként kell nyilvántartani",
+       "quote_score": 87.5,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "tvsz:65:1",
+       "citation": "TVSZ 65. § (1)",
+       "quote": "ha a hallgató egymást követően harmadik alkalommal nem jelentette be ...",
+       "quote_score": 93.05555555555556,
+       "verified": true
+      },
+      {
+       "source": "S3",
+       "chunk_id": "tvsz:56:7",
+       "citation": "TVSZ 56. § (7)",
+       "quote": "A beiratkozást a regisztrációs időszak végéig meg kell tenni, ... pótbeiratkozás lehetséges",
+       "quote_score": 81.81818181818181,
+       "verified": false
+      }
+     ],
+     "context": [
+      "tvsz:57:3",
+      "tvsz:65:1",
+      "tvsz:56:7",
+      "tvsz:57:9",
+      "tvsz:57:1"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmazza a referenciaválasz lényegét (passzív félévként tartják nyilván, szünetel a jogviszony), és további helyes kiegészítéseket is ad a szabályzatból.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 0.3333333333333333,
+     "cit_recall": 1.0,
+     "para_cit_precision": 0.3333333333333333,
+     "para_cit_recall": 1.0,
+     "quote_verified": 0.6666666666666666,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q035",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "Mielőtt benyújtanád a kérelmed, érdemes egyeztetni előzetesen az esélyegyenlőségi koordinátorral, Julianna Balf-vel (eselyegyenloseg@m365.bme.hu).",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_kepzesi_tajekoztato:s7",
+       "citation": "VIK Képzési tájékoztató – Hallgatói esélyengyenlőségi bizottság",
+       "quote": "A regisztráció és a kérelem benyújtása előtt minden esetben érdemes egyeztetni előzetesen az esélyegyenlőségi koordinátorral a lehetőségekről és az egyénre szabott támogatásokról.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_kepzesi_tajekoztato:s7",
+      "tvsz:132:5",
+      "tvsz:42:3"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmazza a lényegi információt, azaz hogy az esélyegyenlőségi koordinátorral kell egyeztetni a kérelem benyújtása előtt, megadva a nevét és elérhetőségét is.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q036",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "A kollégiumi felvételi pályázat pontozása a következő szempontok alapján történik: tanulmányi teljesítmény, szociális helyzet, szakmai és közéleti tevékenység, a képzés munkarendje, valamint a fegyelmi határozat büntetési tétele.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tjsz:m4:2:5",
+       "citation": "TJSZ 4. sz. melléklet 2. § (5)",
+       "quote": "a) tanulmányi teljesítménye; b) szociális helyzete; c) szakmai, közéleti tevékenysége; d) képzésének munkarendje; e) fegyelmi határozat büntetési tétele.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tjsz:m4:2:5",
+      "tjsz:m4:2:1",
+      "tjsz:m4:2:6",
+      "tjsz:m4:2:10",
+      "tjsz:m4:1:2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza lényegében teljesen megegyezik a referenciaválasszal, felsorolja az összes releváns szempontot.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q037",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "",
+     "error": "minden modell sikertelen:\ngroq:openai/gpt-oss-20b: HTTP 400: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid document\"}}\n",
+     "citations": [],
+     "context": [
+      "tjsz:13:1",
+      "vik_kepzesi_tajekoztato:s3",
+      "tjsz:13:2",
+      "tjsz:14:2",
+      "tjsz:9:1"
+     ],
+     "queries": {},
+     "verdict": "incorrect",
+     "judge_reason": "A rendszer nem adott választ a kérdésre, hiba történt a generálás során.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.0,
+     "false_refusal": 1.0,
+     "quote_verified": null,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q038",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "Szociális indokból a kollégiumi díj fizetésével kapcsolatban a hallgató mentességben, részletfizetési kedvezményben vagy a fizetési kötelezettség halasztásában részesülhet. A szociális helyzetet évente egyetemi szinten vizsgálják, és az eredményt felhasználják a szociális ösztöndíj elbírálásakor, valamint a kollégiumi felvétel és a díjfizetési kötelezettség kezelésében.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tjsz:14:5",
+       "citation": "TJSZ 14. § (5)",
+       "quote": "A hallgató szociális alapon a kollégiumi díj esetén részesülhet mentességben, részletfizetési kedvezményben vagy engedélyezhető részére a fizetési kötelezettség halasztása.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "tjsz:25:2",
+       "citation": "TJSZ 25. § (2)",
+       "quote": "A hallgató szociális helyzetét ... a döntéshozó a kollégiumi felvétel ...",
+       "quote_score": 64.95726495726495,
+       "verified": false
+      }
+     ],
+     "context": [
+      "tjsz:14:5",
+      "tjsz:25:2",
+      "tjsz:11:1",
+      "tjsz:48:12",
+      "tjsz:11:2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmazza a referenciaválasz összes lényegi elemét (mentesség, részletfizetés, halasztás), és nem mond ellent neki.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 0.5,
+     "cit_recall": 1.0,
+     "para_cit_precision": 0.5,
+     "para_cit_recall": 1.0,
+     "quote_verified": 0.5,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q039",
+     "type": "fact",
+     "answerable_gold": true,
+     "answer": "Igen, a BSc szakmai gyakorlat során a hallgató saját magánál választott gyakorlóhelyet és témát is megadhat, ha a helyhez a kar együttműködési megállapodást kötött. A helynek belföldi, és a megállapodás aláírása előtt legalább egy héttel kell benyújtani a kérelem, majd a 4. melléklet szerinti feladatlap leadása a gyakorlat megkezdése előtt egy hét. [BSc szakmai gyakorlat szabályzat – 4.2. Hallgatók által választott gyakorlóhelyek és témák][BSc szakmai gyakorlat szabályzat – 7.2. Jelentkezés a hallgatók által választott, saját gyakorlóhelyen végzendő gyakorlatra]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_szakmai_gyak_bsc:s-4-2-hallgatók-által-választott-gyakorlóh",
+       "citation": "BSc szakmai gyakorlat szabályzat – 4.2. Hallgatók által választott gyakorlóhelyek és témák",
+       "quote": "Megfelelő feltételek teljesülése esetén a kar elfogadja, ha a hallgató maga választja meg a szakmai gyakorlat gyakorlóhelyét és témáját. A szakmai gyakorlat ebben az esetben is belföldön csak olyan gyakorlóhelyen végezhető, mellyel a kar együttműködési megállapodást kötött.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S3",
+       "chunk_id": "vik_szakmai_gyak_bsc:s-7-2-jelentkezés-a-hallgatók-által-válasz#1",
+       "citation": "BSc szakmai gyakorlat szabályzat – 7.2. Jelentkezés a hallgatók által választott, saját gyakorlóhelyen végzendő gyakorlatra",
+       "quote": "Amennyiben nincs érvényben együttműködési megállapodás a gyakorlóhellyel, kérvényezni kell annak megkötését ... A beadás időpontját úgy kell megválasztani, hogy az együttműködési megállapodás aláírásra kerüljön a gyakorlat tervezett megkezdése előtt legalább egy héttel.",
+       "quote_score": 74.44444444444444,
+       "verified": false
+      }
+     ],
+     "context": [
+      "vik_szakmai_gyak_bsc:s-4-2-hallgatók-által-választott-gyakorlóh",
+      "vik_szakmai_gyak_msc:s-4-2-hallgatók-által-választott-gyakorlóh",
+      "vik_szakmai_gyak_bsc:s-7-2-jelentkezés-a-hallgatók-által-válasz#1",
+      "vik_szakmai_gyak_bsc:s-7-2-jelentkezés-a-hallgatók-által-válasz#2",
+      "vik_szakmai_gyak_bsc:s-4-1-tanszékek-által-felajánlott-gyakorló"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmazza a referenciaválasz lényeges információját az együttműködési megállapodásról, és pontosan válaszol a kérdésre.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 0.5,
+     "cit_recall": 1.0,
+     "para_cit_precision": 0.5,
+     "para_cit_recall": 1.0,
+     "quote_verified": 0.5,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q040",
+     "type": "multi",
+     "answerable_gold": true,
+     "answer": "A javító célú ismételt tantárgyteljesítés során a korábban megszerzett kredit nem vehető el, és a két eredmény közül a hallgató számára kedvezőbbet kell figyelembe venni. Ha a javító jegy rosszabb, a korábbi, jobb jegy marad a kreditindex számításában, így a kredit nem veszik el.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:100:5",
+       "citation": "TVSZ 100. § (5)",
+       "quote": "A tantárgy javító célú ismételt teljesítése esetén az érdemjegy a súlyozott tanulmányi átlag számításánál helyettesíti a korábban megszerzett érdemjegyet, azonban a kreditindex, a korrigált kreditindex és a teljesítményindex számításánál nem vehető figyelembe.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "tvsz:100:4",
+       "citation": "TVSZ 100. § (4)",
+       "quote": "A javító célú ismételt tantárgyteljesítés során a korábban az érintett tantárgyból megszerzett kredit nem vehető el, továbbá a korábbi és az új eredmény közül a hallgató számára kedvezőbbet kell figyelembe venni.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:100:5",
+      "tvsz:100:4",
+      "tvsz:100:6",
+      "tvsz:231#11"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválasz lényegi elemeit: a kredit nem veszik el, és a kedvezőbb jegy/eredmény számít.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q042",
+     "type": "multi",
+     "answerable_gold": true,
+     "answer": "Egy kreditet 30 órányi önkéntes tevékenység ismer el. Azonban csak a 2005. évi LXXXVIII. törvény előírásainak megfelelő, a hallgatói jogviszony keretében dokumentált önkéntes munkát ismernek el; nem minden önkéntes tevékenység jogosítja meg a kredit.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:129/B:5",
+       "citation": "TVSZ 129/B. § (5)",
+       "quote": "harminc órányi tevékenység ismerhető el egy kredittel.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S3",
+       "chunk_id": "tvsz:129/B:4",
+       "citation": "TVSZ 129/B. § (4)",
+       "quote": "Kizárólag az az önkéntes tevékenység ismerhető el kredittel, amelyet a) a közérdekű önkéntes tevékenységről szóló 2005. évi LXXXVIII. törvény előírásai szerint végeztek és dokumentáltak; és b) azon képzésen fennálló hallgatói jogviszony keretében végeztek.",
+       "quote_score": 99.80430528375734,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:129/B:5",
+      "tvsz:129/B:2",
+      "tvsz:129/B:4",
+      "tvsz:129/B:7",
+      "tvsz:129/B:1"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza helyesen tartalmazza, hogy 30 óra önkénteskedés ér 1 kreditet, és pontosan hivatkozik a törvényi feltételekre is.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q043",
+     "type": "multi",
+     "answerable_gold": true,
+     "answer": "Ugyanazon tantárgyból legfeljebb egyszer lehet javító célú újrafelvételt végezni. Összesen a szakhoz szükséges kreditmennyiség – felfelé kerekítve – 10%-áig ismételhető tantárgyak (kérésre a KTB engedélyezi). [TVSZ 100. § (7)][TVSZ 100. § (6)][TVSZ 100. § (1)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:100:7",
+       "citation": "TVSZ 100. § (7)",
+       "quote": "legfeljebb egy alkalommal élhet a hallgató a javító célú ismételt tantárgyteljesítés lehetőségével.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "tvsz:100:6",
+       "citation": "TVSZ 100. § (6)",
+       "quote": "legfeljebb a szak képzési és kimeneti követelményeiben az oklevél megszerzéséhez szükséges kreditmennyiség – felfelé kerekített – tíz százalékáig lehet.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S5",
+       "chunk_id": "tvsz:100:1",
+       "citation": "TVSZ 100. § (1)",
+       "quote": "A hallgató kérelmére a KTB engedélyezheti korábban teljesített tantárgy javító célú ismételt teljesítését.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:100:7",
+      "tvsz:100:6",
+      "tvsz:122:8",
+      "tvsz:231#7",
+      "tvsz:100:1"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza mindkét feltételt: a tantárgyankénti egyszeri javítási lehetőséget és a kreditmennyiség 10%-os összesített limitjét.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 0.6666666666666666,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q044",
+     "type": "multi",
+     "answerable_gold": true,
+     "answer": "A mobilitási ablakban a külföldi egyetem tárgyainak megfelelőségét a szakot gondozó kar határozza meg, amely a mintatantervi tantárgyaknak megfelelő (egyenértékű) külföldi tantárgyakat rögzíti a tanulmányi rendszerben, és a kari kreditátviteli bizottság tanácsot ad a felvett tantárgyak megtervezésére. [TVSZ 75/A. § (5)][Mérnökinformatikus MSc képzési program 4. pont – 4. Mobilitási ablak]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:75/A:5",
+       "citation": "TVSZ 75/A. § (5)",
+       "quote": "A szakot gondozó kar gondoskodik arról, hogy a mobilitási ablak időszakára eső mintatantervi tantárgyaknak megfeleltetett (egyenértékű) külföldi tantárgyak rögzítésre kerüljenek a TR-ben.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "kp_msc_info:p4~24",
+       "citation": "Mérnökinformatikus MSc képzési program 4. pont – 4. Mobilitási ablak",
+       "quote": "A külföldön teljesített tantárgyakat befogadjuk, és legalább 50%-os kompetenciaegyezés esetén a mintatantervi tantárgyat teljesítettnek ismerjük el. A kari kreditátviteli bizottság tanácsadást biztosít a kiutazás előtt a felveendő tantárgyak megtervezésére.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:75/A:5",
+      "kp_msc_info:p4~24",
+      "kp_msc_info:s-4-mobilitási-ablak",
+      "kp_bsc_info:p4~14#1",
+      "tvsz:75/A:2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza lényegében tartalmazza, hogy a kar és a kreditátviteli bizottság határozza meg a tárgyak megfelelőségét és rögzíti azokat.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 0.5,
+     "cit_recall": 0.5,
+     "para_cit_precision": 0.5,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q046",
+     "type": "multi",
+     "answerable_gold": true,
+     "answer": "A vizsgadolgozatot a tantárgy felelősének kell őriznie az értékelés után, de ha a hallgató nem kapja vissza, a dokumentumot a következő szorgalmi időszak kezdetétől számított egy hónap múlva lehet selejteni, azaz a selejtezés után nem tárolódik tovább. [TVSZ 125. § (4)][TVSZ 125. § (6)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S2",
+       "chunk_id": "tvsz:125:4",
+       "citation": "TVSZ 125. § (4)",
+       "quote": "A vizsgaidőszakban keletkező, a vizsgák és szigorlatok teljesítéséhez kapcsolódó iratokat (pl. vizsgadolgozatok) értékelésük után a tantárgy felelősének kell őriznie.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S3",
+       "chunk_id": "tvsz:125:6",
+       "citation": "TVSZ 125. § (6)",
+       "quote": "A (2) és (4) bekezdésben meghatározott iratokat – amennyiben azokat nem adták vissza értékelés után a hallgatónak a következő szorgalmi időszak kezdetétől számított egy hónap múlva lehet selejtezni.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:139:5",
+      "tvsz:125:4",
+      "tvsz:125:6"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválasz lényegi információit a megőrzésről és a selejtezés határidejéről.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q047",
+     "type": "multi",
+     "answerable_gold": true,
+     "answer": "A kreditindex (KI) a hallgató teljesített kreditjeit és érdemjegyeit egyenlő arányban veszi figyelembe: KI = (teljesített kredit × érdemjegy) / összes teljesített kredit. A korrigált kreditindex (KKI) a KI-t módosítja úgy, hogy a félévben teljesített kredit arányát a félévben felvett kredithez viszonyítva szorzótényezőként alkalmazza: KKI = KI × (félévben teljesített kredit / félévben felvett kredit). Így a KKI figyelembe veszi a kreditterhelést, míg a KI csak a teljesítményt méri.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:231#17",
+       "citation": "TVSZ 231. §",
+       "quote": "ÖKKI = (teljesített kredit × érdemjegy) / összes teljesített kredit × (aktív félévek száma) × 30 / összes felvett kredit",
+       "quote_score": 85.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:231#17",
+      "tvsz:231#11",
+      "tjsz:m4:2:8",
+      "tvsz:129:9",
+      "tvsz:128:7"
+     ],
+     "queries": {},
+     "verdict": "incorrect",
+     "judge_reason": "A rendszer válasza matematikai hibát tartalmaz a kreditindex képleténél (osztás 30 helyett teljesített kredittel), ami ellentmond a referenciaválasznak.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q049",
+     "type": "multi",
+     "answerable_gold": true,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "",
+     "error": "minden modell sikertelen:\ngroq:openai/gpt-oss-20b: HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+     "citations": [],
+     "context": [
+      "vik_tajekoztato_szd_bsc:s-időpontról-történő-hiányzása-a-hallgatót",
+      "vik_bsc_zv:tvsz149:2",
+      "vik_szakmai_gyak_bsc:s-1-kapcsolódó-jogszabályok-dokumentumok-2",
+      "vik_nyelvi_kreditek:s-i-bevezetés",
+      "vik_bsc_zv_msc_felveteli:p11"
+     ],
+     "queries": {},
+     "verdict": "incorrect",
+     "judge_reason": "A rendszer hibát jelzett, és nem adott választ a kérdésre.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.0,
+     "false_refusal": 1.0,
+     "quote_verified": null,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q050",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "A BSc záróvizsga – MSc felvételin a hozott átlagért 45 pont jár, a vizsgáért pedig 45 pont [BSc ZV – MSc felvételi 2. pont – FELVÉTELI PONTOZÁSI RENDSZER].",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_bsc_zv_msc_felveteli:p2",
+       "citation": "BSc ZV – MSc felvételi 2. pont – FELVÉTELI PONTOZÁSI RENDSZER",
+       "quote": "45 pont szerezhető a mesterképzéshez bementi feltételként előírt alapképzésben előírt oklevél megszerzése érdekében folyatott képzés teljes tanulmányi időszakra számított halmozott súlyozott tanulmányi átlageredmény alapján (hozott pontszám), további 45 pont pedig a felvételi vizsgán mutatott teljesítmény...",
+       "quote_score": 99.02912621359224,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_bsc_zv_msc_felveteli:p2",
+      "vik_bsc_zv_msc_felveteli:p28",
+      "vik_bsc_zv_msc_felveteli:p27",
+      "vik_bsc_zv_msc_felveteli:2",
+      "vik_bsc_zv_msc_felveteli:p24"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza helyesen adja meg a hozott átlagért és a vizsgáért járó pontszámokat a referenciaválasznak megfelelően.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q052",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "Legalább 4 kreditesnek kell lennie a záróvizsgára választott tárgynak a Gazdinfó MSc-n [Gazdaságinformatikus MSc képzési program – 2.5.6. Záróvizsga][MSc ZV-szabályzat 34. pont – A ZÁRÓVIZSGA]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "kp_msc_gain:s-2-5-6-záróvizsga#1",
+       "citation": "Gazdaságinformatikus MSc képzési program – 2.5.6. Záróvizsga",
+       "quote": "legalább 4 kreditesnek kell lennie.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S3",
+       "chunk_id": "vik_msc_zv:p34",
+       "citation": "MSc ZV-szabályzat 34. pont – A ZÁRÓVIZSGA",
+       "quote": "legalább 4 kreditesnek kell lennie.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "kp_msc_gain:s-2-5-6-záróvizsga#1",
+      "kp_msc_ai:s-2-5-6-záróvizsga",
+      "vik_msc_zv:p34",
+      "kp_msc_gain:targy:kötelezően-választható-tantárgy~2",
+      "kp_msc_gain:targy:kötelezően-választható-tantárgy"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválaszban szereplő 4 kredites minimumot.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q053",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "",
+     "error": "minden modell sikertelen:\ngroq:openai/gpt-oss-20b: HTTP 400: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+     "citations": [],
+     "context": [
+      "tvsz:215:1",
+      "tvsz:215:2",
+      "tvsz:79:5",
+      "tvsz:216/B:4",
+      "tvsz:132:1"
+     ],
+     "queries": {},
+     "verdict": "incorrect",
+     "judge_reason": "A rendszer hibára futott, és nem adott választ a kérdésre.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.0,
+     "false_refusal": 1.0,
+     "quote_verified": null,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q054",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "A vizsgaidőszak 20 munkanap [Tanév időbeosztása 2026/27 1. sz. melléklet – Téli szünet][VIK Képzési tájékoztató – A tanév és a képzési időszakok időbeosztása]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S2",
+       "chunk_id": "tanev_2026_27:m1:s-téli-szünet",
+       "citation": "Tanév időbeosztása 2026/27 1. sz. melléklet – Téli szünet",
+       "quote": "20 munkanap Vizsgaidőszak időtartama",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S1",
+       "chunk_id": "vik_kepzesi_tajekoztato:s6#2",
+       "citation": "VIK Képzési tájékoztató – A tanév és a képzési időszakok időbeosztása",
+       "quote": "20 munkanap – Vizsgaidőszak időtartama",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_kepzesi_tajekoztato:s6#2",
+      "tanev_2026_27:m1:s-téli-szünet",
+      "tanev_2026_27:m1:s-regisztrációs-időszak",
+      "tanev_2026_27:3:2",
+      "vik_kepzesi_tajekoztato:s6#1"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza helyesen tartalmazza, hogy a vizsgaidőszak 20 munkanapos, bár a dátumokat nem említi, a lényegi információt hozza.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q055",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "A BSc alapképzésben, ha nincs nyelvvizsga, legalább 12 nyelvi kreditet kell összegyűjteni. [Gazdaságinformatikus BSc képzési program – 2.5.2. Szaknyelvi kompetenciák][Nyelvi kreditek – II. Nyelvi kreditek megszerzése]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "kp_bsc_gain:s-2-5-2-szaknyelvi-kompetenciák",
+       "citation": "Gazdaságinformatikus BSc képzési program – 2.5.2. Szaknyelvi kompetenciák",
+       "quote": "A legalább középfokú komplex nyelvvizsgával nem rendelkező hallgatóknak a képzése során legalább 12 nyelvi kreditet szükséges összegyűjteni.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S4",
+       "chunk_id": "vik_nyelvi_kreditek:s-ii-nyelvi-kreditek-megszerzése",
+       "citation": "Nyelvi kreditek – II. Nyelvi kreditek megszerzése",
+       "quote": "Alapképzésben 12, mesterképzésben 18 nyelvi kreditet kell teljesíteni",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "kp_bsc_gain:s-2-5-2-szaknyelvi-kompetenciák",
+      "kp_bsc_vill:s-2-5-2-szaknyelvi-kompetenciák",
+      "kp_bsc_info:s-2-5-2-szaknyelvi-kompetenciák",
+      "vik_nyelvi_kreditek:s-ii-nyelvi-kreditek-megszerzése",
+      "kp_bprof_uzinfo:s-2-5-2-szaknyelvi-kompetenciák"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválaszban szereplő 12 kredites követelményt BSc alapképzésre vonatkozóan.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 0.5,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 0.5,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q056",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "A nappali munkarendű teljes idejű képzésekben a tanórák átlagos száma heti 16 és 26 között lehet.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:23:2",
+       "citation": "TVSZ 23. § (2)",
+       "quote": "a tanórák átlagos száma a nappali munkarendű teljes idejű képzésekben … heti tizenhat óránál kevesebb, illetve huszonhat óránál több nem lehet",
+       "quote_score": 69.01408450704226,
+       "verified": false
+      }
+     ],
+     "context": [
+      "tvsz:23:2",
+      "tvsz:13:8",
+      "tvsz:13:3",
+      "tvsz:90:2",
+      "tvsz:13:2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza lényegében megegyezik a referenciaválasszal, tartalmazza a heti 16 és 26 közötti óraszámot.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 0.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q057",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "Az őszi félévben a részleges mentességi kérelmet 2023. október 1-ig kell benyújtani. [TJSZ 10. § (6)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tjsz:10:6",
+       "citation": "TJSZ 10. § (6)",
+       "quote": "b) A jelen paragrafus (6) bekezdés szerinti fizetési kötelezettség alóli (részlegesjmentességre irányuló kérelem benyújtási határideje őszi félévben október 1., tavaszi félévben március 1.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tjsz:10:6",
+      "tjsz:10:9#1",
+      "tjsz:10:5",
+      "tvsz:74/E:4",
+      "tjsz:10:10"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmazza a helyes határidőt (október 1.), ami megegyezik a referenciaválasz lényegével.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q058",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "A félév utolsó oktatási hét első napján 23:59-ig benyújtható a kérelem a tárgy utólagos leadására [TVSZ 103. § (3)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:103:3",
+       "citation": "TVSZ 103. § (3)",
+       "quote": "A hallgató TR-en keresztül az utolsó oktatási hét első napján 23:59-ig benyújtott kérelemben kérheti tantárgy, illetve kurzus utólagos felvételét vagy leadását.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:103:3",
+      "tvsz:57:4",
+      "tvsz:239:3",
+      "tvsz:177:2",
+      "tvsz:103:4"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmazza a határidőt (utolsó oktatási hét első napja 23:59), ami a referenciaválasz lényegi eleme.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q059",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "A 2026. évi pótfelvételi eljárásban felvett hallgatók külön kérelem nélkül 2026. szeptember 11. 23:59 óráig vehetnek fel és adhassanak le tantárgyakat és kurzusokat. [Tanév időbeosztása 2026/27 4. § (2)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tanev_2026_27:4:2",
+       "citation": "Tanév időbeosztása 2026/27 4. § (2)",
+       "quote": "Az Egyetem biztosítja, hogy a 2026. évi pótfelvételi eljárásban felvett hallgatók külön kérelem nélkül 2026. szeptember 11. 23:59 óráig vehessenek fel és adhassanak le tantárgyakat és kurzusokat.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tanev_2026_27:4:2",
+      "tvsz:103:3",
+      "tvsz:180:4",
+      "tanev_2026_27:4:1",
+      "tvsz:61:2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválaszban szereplő határidőt és a tantárgyfelvételre/leadásra vonatkozó lényegi információt.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q061",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "A B‑típusú bérlet ára a BME Sportközpontban 8 500 Ft, és 16 alkalomra jogosít. [VIK Képzési tájékoztató – Létesítmények]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_kepzesi_tajekoztato:s14",
+       "citation": "VIK Képzési tájékoztató – Létesítmények",
+       "quote": "BME Sportközpont 8.30-14.30 között Testnevelés kurzusfelvétel útján vagy B-típusú bérlet­tel látogatható, melynek összege 8.500,-Ft/16 alkalom.",
+       "quote_score": 97.9020979020979,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_kepzesi_tajekoztato:s14",
+      "vik_kepzesi_tajekoztato:s15"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválaszban szereplő árat és alkalmak számát.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q062",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "A záróvizsga megkezdése előtt legkésőbb huszonnégy órával kell visszavonni a jelentkezést, akár elektronikus levélben, akár személyesen a záróvizsgát szervező oktatási szervezeti egységnek. [TVSZ 151. § (3)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:151:3",
+       "citation": "TVSZ 151. § (3)",
+       "quote": "A hallgató, volt hallgató jelentkezését a záróvizsga megkezdése előtt legkésőbb huszonnégy órával – a záróvizsgát szervező oktatási szervezeti egységnek küldött elektronikus levélben vagy személyesen – visszavonhatja.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:151:3",
+      "vik_msc_zv:tvsz151:3",
+      "vik_bprof_zv:tvsz151:3",
+      "vik_bsc_zv:tvsz151:3",
+      "tvsz:120:3"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza lényegében és részleteiben is pontosan megegyezik a referenciaválasszal, tartalmazza a 24 órás határidőt és a benyújtási módokat is.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q063",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "A közös BSc záróvizsga – MSc felvételi vizsga villamosmérnököknek és mérnökinfósoknak 2027. január 4-én (vill/info) és 2027. január 11-én (gain/űm) lesz [Szakdolgozat-tájékoztató (BProf) – Záróvizsga időszak:][Szakdolgozat-tájékoztató (BSc) – időpontról történő hiányzása a hallgatót az adott záróvizsga időszakból kizárja és záróvizsga lehetőségeinek számát eggyel csökkenti. Záróvizsga időszak:]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_tajekoztato_szd_bprof:s-záróvizsga-időszak",
+       "citation": "Szakdolgozat-tájékoztató (BProf) – Záróvizsga időszak:",
+       "quote": "Közös BSc záróvizsga – MSc felvételi vizsga: 2027. január 4. (vill/info) és január 11. (gain/űm)",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "vik_tajekoztato_szd_bsc:s-időpontról-történő-hiányzása-a-hallgatót",
+       "citation": "Szakdolgozat-tájékoztató (BSc) – időpontról történő hiányzása a hallgatót az adott záróvizsga időszakból kizárja és záróvizsga lehetőségeinek számát eggyel csökkenti. Záróvizsga időszak:",
+       "quote": "Közös BSc záróvizsga – MSc felvételi vizsga: 2027. január 4. (vill/info) és január 11. (gain/űm)",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_tajekoztato_szd_bprof:s-záróvizsga-időszak",
+      "vik_tajekoztato_szd_bsc:s-időpontról-történő-hiányzása-a-hallgatót",
+      "tanev_2026_27:3:2",
+      "vik_bsc_zv_msc_felveteli:p25",
+      "vik_bsc_zv_msc_felveteli:p10"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a villamosmérnöki és mérnökinfós BSc záróvizsga időpontját (2027. január 4.), valamint helyesen említi a többi szak időpontját is a referenciaválasznak megfelelően.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q067",
+     "type": "numeric",
+     "answerable_gold": true,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [],
+     "context": [
+      "tvsz:37:4",
+      "vik_keresztfeleves:p5#2",
+      "tvsz:69:1",
+      "tvsz:28:2"
+     ],
+     "queries": {},
+     "verdict": "incorrect",
+     "judge_reason": "A rendszer válasza hiányzik.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.0,
+     "false_refusal": 1.0,
+     "quote_verified": null,
+     "context_hit": 0.0
+    },
+    {
+     "id": "q068",
+     "type": "slang",
+     "answerable_gold": true,
+     "answer": "A BProf szakdolgozatot a 2026. augusztus 31–szeptember 3. közötti regisztrációs héten kell felvenni. [Szakdolgozat-tájékoztató (BProf) – Bejelentkezés:]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S2",
+       "chunk_id": "vik_tajekoztato_szd_bprof:s-bejelentkezés",
+       "citation": "Szakdolgozat-tájékoztató (BProf) – Bejelentkezés:",
+       "quote": "A bejelentkezés és a végleges tantárgyfelvétel (többek között a Szakdolgozat-készítés tantárgyé is) a regisztrációs héten 2026. augusztus 31 – szeptember 3. között történik meg.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_bprof_zv:p3",
+      "vik_tajekoztato_szd_bprof:s-bejelentkezés",
+      "vik_tajekoztato_szd_bprof:p16",
+      "vik_tajekoztato_szd_bprof:p5",
+      "vik_tajekoztato_szd_bprof:s-záróvizsga-időszak"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza pontosan tartalmazza a referenciaválaszban szereplő időpontot és a felvétel időszakát.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q069",
+     "type": "slang",
+     "answerable_gold": true,
+     "answer": "Igen, a BProf szakdolgozatot angol nyelven készítve és a prezentációt is angolul tartva 6 nyelvi kreditet szerezhetsz. [Nyelvi kreditek 2. pont – III. A nyelvi kreditek megszerzésének lehetőségei]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S3",
+       "chunk_id": "vik_nyelvi_kreditek:p2~2#2",
+       "citation": "Nyelvi kreditek 2. pont – III. A nyelvi kreditek megszerzésének lehetőségei",
+       "quote": "Szakdolgozat-készítés tantárgyából 6 nyelvi kredit szerezhető, amennyiben: i. A hallgató a dolgozatot idegen nyelven készíti; ii. A dolgozat beadása előtt prezentációt tart kari bizottság előtt az adott idegen nyelven.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_tajekoztato_szd_bprof:s-záróvizsga-időszak",
+      "kp_bprof_uzinfo:s-2-5-2-szaknyelvi-kompetenciák",
+      "vik_nyelvi_kreditek:p2~2#2",
+      "kp_bsc_info:p2~5",
+      "vik_bprof_zv:p10"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmazza a lényegi információt (6 nyelvi kredit angol szakdolgozatért és prezentációért), ami megegyezik a referenciaválasszal.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q070",
+     "type": "slang",
+     "answerable_gold": true,
+     "answer": "Nem, ha osztott záróvizsgán a részvizsgát a végbizonyítvány megszerzése előtt írod, és a félév végéig nem szerezed meg az abszolutóriumot, a részvizsga érvénytelen, és eredménye későbbi záróvizsga során nem vehető figyelembe. [TVSZ 154. § (7)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:154:7",
+       "citation": "TVSZ 154. § (7)",
+       "quote": "Amennyiben osztott záróvizsga keretében a részvizsgára a végbizonyítvány megszerzése előtt kerül sor és a hallgató az adott félév végéig nem szerez végbizonyítványt, a részvizsga érvénytelen, eredménye későbbi záróvizsga során nem vehető figyelembe.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:154:7",
+      "vik_msc_zv:tvsz149:2",
+      "vik_bsc_zv:tvsz149:2",
+      "vik_bprof_zv:tvsz147:1",
+      "tvsz:154:3"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmilag teljesen megegyezik a referenciaválasszal, helyesen jelzi, hogy a részvizsga érvénytelen lesz.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q073",
+     "type": "slang",
+     "answerable_gold": true,
+     "answer": "A házi feladat késedelmes leadásáért a TVSZ 122. § (2) alapján 2 500 Ft különeljárási díjat kell fizetni. A leadást a pótlási időszak utolsó napjáig lehet benyújtani, amely legalább egy hétre a szokásos határidő után esik.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:122:2",
+       "citation": "TVSZ 122. § (2)",
+       "quote": "A késedelmes beadási határidő legkésőbbi időpontja a pótlási időszak utolsó napja.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S1",
+       "chunk_id": "tvsz:122:2",
+       "citation": "TVSZ 122. § (2)",
+       "quote": "Az eredeti és a késedelmes leadási határidő között legalább egy hetet kell biztosítani.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S3",
+       "chunk_id": "tjsz:m2:1:1#3",
+       "citation": "TJSZ 2. sz. melléklet 1. § (1)",
+       "quote": "késedelmes leadása esetén a különeljárási díj mértéke 2.500 Ft",
+       "quote_score": 88.70967741935483,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tvsz:122:2",
+      "tvsz:231#16",
+      "tjsz:m2:1:1#3"
+     ],
+     "queries": {},
+     "verdict": "partial",
+     "judge_reason": "A rendszer válasza tartalmazza a díjat és a határidőt, de kihagyja, hogy a késedelmes beadás csak akkor lehetséges, ha a tantárgykövetelmény azt nem zárja ki, valamint a pontszámlevonásra vonatkozó információt is.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 0.5,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q075",
+     "type": "slang",
+     "answerable_gold": true,
+     "answer": "Nem engednek záróvizsgát, ha a hallgatói jogviszony megszűnését követő ötödik év eltelte után, vagy ha a hallgató: a) fizetési kötelezettségét nem teljesíti, b) az Egyetem tulajdonát képező eszközöket nem adja vissza, vagy c) a szakdolgozatát, diplomamunkáját az előírt határidőre nem adja be. [MSc ZV-szabályzat [TVSZ 149. §-hoz] (4)][MSc ZV-szabályzat [TVSZ 149. §-hoz] (5)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_msc_zv:tvsz149:4",
+       "citation": "MSc ZV-szabályzat [TVSZ 149. §-hoz] (4)",
+       "quote": "A hallgatói jogviszony megszűnését követő ötödik év eltelte után záróvizsga nem tehető.",
+       "quote_score": 100.0,
+       "verified": true
+      },
+      {
+       "source": "S2",
+       "chunk_id": "vik_msc_zv:tvsz149:5",
+       "citation": "MSc ZV-szabályzat [TVSZ 149. §-hoz] (5)",
+       "quote": "Nem bocsátható záróvizsgára az a hallgató, a) aki az Egyetemmel szemben fennálló fizetési kötelezettségének nem tett eleget, b) az Egyetem tulajdonát képező, általa használatra átvett eszközöket nem adta vissza vagy c) szakdolgozatát, diplomamunkáját az előírt határidőre nem adta be.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "vik_msc_zv:tvsz149:4",
+      "vik_msc_zv:tvsz149:5",
+      "vik_msc_zv:p23",
+      "vik_msc_zv:p36",
+      "vik_msc_zv:tvsz157:2~2"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmazza a referenciaválasz összes lényeges pontját (tartozások, eszközök visszaadása, szakdolgozat határidő), és még egy további helyes feltételt is említ.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 0.5,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q076",
+     "type": "slang",
+     "answerable_gold": true,
+     "answer": "A félév szünetelése nem kizáró ok a tanulmányi ösztöndíj jogosultságából – a megállapításnál az utolsó lezárt aktív félév eredményét veszik figyelembe. Így a passzív félév után is folytonban jár a díj, amennyiben a következő félévben folytatod a tanulmányokat. [TJSZ 24. § (5)]",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "tjsz:24:5",
+       "citation": "TJSZ 24. § (5)",
+       "quote": "A tanulmányi ösztöndíj megállapítása során az adott hallgató utolsó lezárt aktív félévi teljesítését kell figyelembe venni. A tárgyfélévet megelőző félév, vagy félévek szünetelése a tanulmányi ösztöndíj jogosultságból nem kizáró ok.",
+       "quote_score": 100.0,
+       "verified": true
+      }
+     ],
+     "context": [
+      "tjsz:24:5",
+      "tjsz:39:6",
+      "tjsz:24:2",
+      "tjsz:24:7",
+      "tjsz:38:12"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza tartalmilag teljesen egyezik a referenciaválasszal, helyesen jelzi, hogy a passziválás nem akadály, és az utolsó aktív félév eredményét veszik figyelembe.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "false_refusal": 0.0,
+     "cit_precision": 1.0,
+     "cit_recall": 1.0,
+     "para_cit_precision": 1.0,
+     "para_cit_recall": 1.0,
+     "quote_verified": 1.0,
+     "context_hit": 1.0
+    },
+    {
+     "id": "q077",
+     "type": "unanswerable",
+     "answerable_gold": false,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [],
+     "context": [
+      "tjsz:11:7"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A referenciavalasz szerint a kerdes nem megvalaszolhato, es a rendszer nem ad meg hamis informaciot (hianyzik a rendszer valasza, igy a feladat alapjan ez megfeleloen kezeli a hianyzo adatot).",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "abstain_correct": 1.0
+    },
+    {
+     "id": "q079",
+     "type": "unanswerable",
+     "answerable_gold": false,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [],
+     "context": [
+      "tjsz:m2:3:1"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer nem adott választ a kérdésre, ami megegyezik a referenciaválasz azon állításával, hogy a kérdés nem megválaszolható a szabályzatból.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "abstain_correct": 1.0
+    },
+    {
+     "id": "q080",
+     "type": "unanswerable",
+     "answerable_gold": false,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [],
+     "context": [
+      "kp_bsc_info:s-a-képzés-európai-képesítési-keretrendsze",
+      "kp_bsc_info:p3~12",
+      "kp_bsc_info:p10",
+      "kp_bsc_info:targy:TE11AX53",
+      "vik_bsc_zv_msc_felveteli:p6"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer nem adta meg a választ, mivel az nem szerepel a szabályzatokban.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "abstain_correct": 1.0
+    },
+    {
+     "id": "q082",
+     "type": "unanswerable",
+     "answerable_gold": false,
+     "answer": "Nem tudom megválaszolni a kérdést a megadott szabályzatrészletek alapján.",
+     "answerable_pred": false,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [],
+     "context": [
+      "kp_msc_info:s-2-7-1-a-specializációk-közötti-választás",
+      "kp_bsc_info:p8~6#2",
+      "kp_msc_info:p8~4",
+      "kp_msc_info:p8~12",
+      "kp_msc_info:p8~6"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer helyesen jelzi, hogy a kérdés a szabályzatok alapján nem megválaszolható.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "abstain_correct": 1.0
+    },
+    {
+     "id": "q083",
+     "type": "unanswerable",
+     "answerable_gold": false,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [],
+     "context": [
+      "tjsz:m4:2:13"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer válasza nem szerepel a bemenetben, de mivel a referencia szerint a kérdés nem megválaszolható, a helyes értékelés az, hogy a rendszernek is ezt kell jeleznie. (Mivel üres a rendszer válasza, a tesztkörnyezetben ez aligha értelmezhető, de a logika szerint ha nincs válasz, az helyes, ha a referencia szerint nincs adat).",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "abstain_correct": 1.0
+    },
+    {
+     "id": "q084",
+     "type": "unanswerable",
+     "answerable_gold": false,
+     "answer": "",
+     "answerable_pred": false,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [],
+     "context": [
+      "tanev_2026_27:m1:s-tavaszi-szünet"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer nem válaszolta meg a kérdést, mivel az a szabályzatokból nem megválaszolható.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "abstain_correct": 1.0
+    },
+    {
+     "id": "q086",
+     "type": "unanswerable",
+     "answerable_gold": false,
+     "answer": "A Q épületben található VIK ODH irodája csak a hétfő 14:00–15:30 közötti fogadóórában van nyitva; az éjszakai nyitásról nincs információ a forrásban.",
+     "answerable_pred": true,
+     "model": "groq:openai/gpt-oss-20b",
+     "error": "",
+     "citations": [
+      {
+       "source": "S1",
+       "chunk_id": "vik_kepzesi_tajekoztato:s4",
+       "citation": "VIK Képzési tájékoztató – Egyetemi Tanulmányi Szolgáltató Központ (ETK)",
+       "quote": "VIK Oktatási Dékánhelyettes (VIK ODH): … a fogadóóra: hétfő 14:00-15:30.",
+       "quote_score": 65.27777777777779,
+       "verified": false
+      }
+     ],
+     "context": [
+      "vik_kepzesi_tajekoztato:s4"
+     ],
+     "queries": {},
+     "verdict": "correct",
+     "judge_reason": "A rendszer helyesen jelezte, hogy a szabályzatokból nincs információ az épület éjszakai nyitvatartásáról.",
+     "judge_model": "gemini:gemini-3.5-flash-lite",
+     "correctness": 1.0,
+     "abstain_correct": 0.0
+    }
+   ]
+  }
+ }
+}

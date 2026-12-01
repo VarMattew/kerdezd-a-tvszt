@@ -1,0 +1,934 @@
+{
+ "source": "f5_final_answers_test_qwen.json",
+ "judge": [
+  "gemini:gemini-3.5-flash-lite"
+ ],
+ "summary": {
+  "groundedness": [
+   1.0,
+   50
+  ],
+  "answer_relevance": [
+   0.839,
+   47
+  ],
+  "context_relevance_answerable": [
+   0.1324,
+   52
+  ],
+  "context_relevance_unanswerable": [
+   0.0,
+   7
+  ],
+  "fully_grounded_share": [
+   1.0,
+   50
+  ]
+ },
+ "rows": [
+  {
+   "id": "q002",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.0,
+   "n_sentences": 25,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.7950329780578613,
+   "gen_questions": [
+    "Mennyi a VIHVAD00 kódú Rendszerelmélet kreditje és melyik félévben indul?",
+    "Milyen tantárgyi adatok tartoznak a mérnökinformatikus képzés Rendszerelméletéhez?",
+    "Hány kredites a Rendszerelmélet a mintatanterv szerint, és mikor van meghirdetve?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q003",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.07894736842105263,
+   "n_sentences": 38,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8409435749053955,
+   "gen_questions": [
+    "Melyik félévben javasolt felvenni az Orvosbiológiai számítógépes gyakorlatokat az Egészségügyi mérnöki MSc-n?",
+    "Hányadik félévre ütemezi a mintatanterv az Orvosbiológiai sz.gépes gyak. tantárgyat?",
+    "Melyik félévben ajánlott az Orvosbiológiai sz.gépes gyak. tárgy elvégzése?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q004",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.06666666666666667,
+   "n_sentences": 30,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8679614663124084,
+   "gen_questions": [
+    "Melyik félévben ajánlott felvenni a Komplex űrberendezések fejlesztésének koordinálása tantárgyat az Űrmérnök MSc képzésen?",
+    "Hány kreditet ér a Komplex űrberendezések fejlesztésének koordinálása című tárgy?",
+    "Mennyi a kreditértéke és az ajánlott féléve a Komplex űrberendezések fejlesztésének koordinálása tárgynak?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q006",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.0625,
+   "n_sentences": 32,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8789611458778381,
+   "gen_questions": [
+    "Hány kredites az Önálló laboratórium a Villamosmérnöki MSc-n, és mikor ajánlott felvenni?",
+    "Milyen kredit- és félévajánlási adatok szerepelnek a Villamosmérnöki MSc Önálló laboratórium tárgyánál a mintatantervben?",
+    "Mennyi kreditszámot kap a hallgató a Villamosmérnöki MSc Önálló laboratórium teljesítéséért?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q007",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.16666666666666666,
+   "n_sentences": 12,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9387504458427429,
+   "gen_questions": [
+    "Mennyi a kreditértéke a TEMIBSVANL1-00 Analízis 1 informatikusoknak tantárgynak, és melyik félévben ajánlott felvenni?",
+    "Melyik félévben érdemes felvenni a 8 kredites Analízis 1 informatikusoknak (TEMIBSVANL1-00) tárgyat?",
+    "Hány kreditet kapnak a hallgatók a TEMIBSVANL1-00 Analízis 1 informatikusoknak tantárgy teljesítéséért, és mi az ajánlott féléve?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q008",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.06896551724137931,
+   "n_sentences": 29,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "_cached": false
+  },
+  {
+   "id": "q009",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.1,
+   "n_sentences": 30,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "_cached": false
+  },
+  {
+   "id": "q011",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.06896551724137931,
+   "n_sentences": 29,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8890337347984314,
+   "gen_questions": [
+    "Mennyi kreditet ér az IT architektúrák tantárgy a Gazdaságinformatikus BSc képzésben, és milyen a teljesítési követelménye?",
+    "Hány kreditért és milyen típusú érdemjegyért végezhető el az IT architektúrák tárgy?",
+    "Milyen követelményt kell teljesíteni az IT architektúrák tantárgyból, és hány kreditet adnak érte?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q014",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.14285714285714285,
+   "n_sentences": 7,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8036686778068542,
+   "gen_questions": [
+    "Am I allowed to enroll or register for courses if I have unpaid tuition fees?",
+    "What are the consequences of having overdue payment obligations towards the University regarding enrollment and exams?",
+    "Can a student with payment arrears sign up for exams or active semesters?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q016",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.058823529411764705,
+   "n_sentences": 17,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9190489649772644,
+   "gen_questions": [
+    "When does the Faculty finish assigning students to companies after the spring exam period in the BProf cooperative programme?",
+    "When are students notified of their company assignment results in the BProf cooperative programme following the spring exam period?",
+    "What is the deadline for the Faculty to assign students to companies and inform them after the spring exam period in the cooperative training?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q017",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.06896551724137931,
+   "n_sentences": 29,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.885193407535553,
+   "gen_questions": [
+    "What is the denominator when calculating the weighted average for the BProf specialization ranking?",
+    "By what value is the sum of grades weighted with credits divided during the BProf ranking calculation?",
+    "How is the divisor determined for the weighted sum of grades in BProf specialization selection?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q018",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.06451612903225806,
+   "n_sentences": 31,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8899975419044495,
+   "gen_questions": [
+    "Milyen súllyal szerepel a Jelek és rendszerek 2. tantárgy a villamosmérnöki szak felvételi pontszámításában?",
+    "Hogyan súlyozzák a Jelek és rendszerek 2. tantárgyat a villamosmérnöki Msc felvételi vizsgán?",
+    "Mekkora a Jelek és rendszerek 2. tantárgy súlya a villamosmérnöki felvételi vizsgán?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q020",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.0625,
+   "n_sentences": 48,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8044474720954895,
+   "gen_questions": [
+    "Milyen hivatkozási és jelölési szabályok vonatkoznak a szakdolgozatban szereplő MI által generált képekre és grafikonokra?",
+    "Hogyan kell hivatkozni a generatív mesterséges intelligenciával létrehozott illusztrációkra és adatvizualizációkra?",
+    "Kötelező-e nyilatkozatot tenni a szakdolgozatban a képek és grafikonok generatív MI-vel történő készítéséről?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q021",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.2,
+   "n_sentences": 10,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.858924388885498,
+   "gen_questions": [
+    "Mit kell tennem, ha a végbizonyítványom megszerzése után több mint két évvel szeretnék záróvizsgázni a régi szakdolgozatommal?",
+    "Milyen feltétele van annak, hogy a végbizonyítvány kiadása után két évvel záróvizsgát tehessek?",
+    "Mi történik a szakdolgozatommal, ha több mint két év telt el a végbizonyítványom kiállítása óta, és a téma korszerűtlennek minősül?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q024",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.15,
+   "n_sentences": 20,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.5609086751937866,
+   "gen_questions": [
+    "Milyen feltételekkel használhatok ChatGPT-t programkód generálására a házi feladatomhoz?",
+    "Szükséges-e jelölni a programkód generálására használt MI eszközök eredményét a nyilatkozaton?",
+    "Hogyan használhatók szabadon a kód-predikció alapú asszisztív modellek?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q025",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.1111111111111111,
+   "n_sentences": 9,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9240633845329285,
+   "gen_questions": [
+    "Hogyan kell kiszámítani az oklevéleredményt, ha a képzési program nem ír elő szigorlatot és szakdolgozatot sem?",
+    "Milyen képlet alapján határozzák meg az oklevél eredményét szigorlat és diplomamunka hiányában?",
+    "Mi a számítási módja az oklevéleredménynek olyan szakon, ahol nincs szakdolgozat és szigorlat?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q027",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.08333333333333333,
+   "n_sentences": 12,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8506927490234375,
+   "gen_questions": [
+    "Ki bírálja el a méltányossági kérelmemet?",
+    "Melyik szerv hoz határozatot a méltányossági kérelmek kapcsán?",
+    "Hozhat-e határozatot a KTB a méltányossági kérelemről?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q028",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.10344827586206896,
+   "n_sentences": 29,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "_cached": false
+  },
+  {
+   "id": "q031",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.2,
+   "n_sentences": 10,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9030726552009583,
+   "gen_questions": [
+    "Kérhetek-e hiteles vagy elektronikus másolatot a végbizonyítványomról, és ki végzi ezeket a feladatokat?",
+    "Milyen formában igényelhetem a végbizonyítványom másolatát, és ki gondoskodik a hitelesítéséről?",
+    "Kiállítja-e az Egyetem a végbizonyítvány elektronikus másolatát kérésre, és hogyan hitelesítik azt?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q032",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.125,
+   "n_sentences": 16,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8149998188018799,
+   "gen_questions": [
+    "Mikor kötelező az előadások látogatása az egyetemen?",
+    "Mi alapján dől el, hogy kötelező-e az előadásokon részt venni?",
+    "Kötelező-e minden előadást bejárni a kredit megszerzéséhez?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q034",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.1,
+   "n_sentences": 10,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8273432850837708,
+   "gen_questions": [
+    "Mi történik, ha elfelejtem a regisztrációs időszak végéig bejelentkezni a félévre?",
+    "Milyen következménye van annak, ha valaki többször egymás után elmulasztja a bejelentkezést?",
+    "Hogyan érinti a hallgatói jogviszonyt a regisztrációs kötelezettség elmulasztása?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q035",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.14285714285714285,
+   "n_sentences": 7,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.844372034072876,
+   "gen_questions": [
+    "Kivel érdemes egyeztetni a tanulmányi feltételek módosítására irányuló kérelem benyújtása előtt?",
+    "Hogyan érhető el az esélyegyenlőségi koordinátor, akivel a kérelem előtt egyeztetni kell?",
+    "Mi a neve annak a koordinátornak, akivel a tanulmányi feltételek módosítása előtt érdemes beszélni?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q036",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.5,
+   "n_sentences": 14,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9281485676765442,
+   "gen_questions": [
+    "Milyen szempontok alapján történik a kollégiumi felvételi pályázatok pontozása?",
+    "Melyek azok a tényezők, amelyekhez pontértéket rendelnek a kollégiumi felvételi során?",
+    "Mit vesznek figyelembe a kollégiumi jelentkezés pontozásakor?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q037",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.14285714285714285,
+   "n_sentences": 28,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8346589207649231,
+   "gen_questions": [
+    "Milyen díjak szedhetők a hallgatóktól a BME-n?",
+    "Mit foglal magába a térítési díj az egyetemi szabályzat szerint?",
+    "Milyen fő díjkategóriák léteznek a BME-n a hallgatói befizetések tekintetében?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q038",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.05,
+   "n_sentences": 20,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8350985646247864,
+   "gen_questions": [
+    "Milyen kedvezmények kaphatók szociális alapon a kollégiumi díjra?",
+    "Milyen fizetési könnyítések biztosítottak szociális indokból a kollégiumi díj fizetésekor?",
+    "Hogyan könnyíthető meg a kollégiumi díj befizetése szociális alapon?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q039",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.07407407407407407,
+   "n_sentences": 27,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8322636485099792,
+   "gen_questions": [
+    "Milyen feltétellel választhatok saját gyakorlóhelyet a BSc szakmai gyakorlatomhoz belföldön?",
+    "Szükséges-e együttműködési megállapodás a kar és a gyakorlóhely között, ha saját magam választom ki a helyszínt?",
+    "Lehetőségem van-e arra, hogy önállóan válasszak gyakorlóhelyet és témát a szakmai gyakorlathoz?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q040",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.07692307692307693,
+   "n_sentences": 13,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.839061439037323,
+   "gen_questions": [
+    "Mit vesznek figyelembe, ha javító céllal rosszabb jegyet kapok egy tantárgyból?",
+    "Elveszhet-e a korábban megszerzett kredit, ha javító céllal újra felveszem a tárgyat?",
+    "Melyik érdemjegy számít, ha egy már teljesített tárgyat javító céllal ismételten felveszek?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q042",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.5555555555555556,
+   "n_sentences": 9,
+   "_cached": false
+  },
+  {
+   "id": "q043",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.15384615384615385,
+   "n_sentences": 13,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.7799239754676819,
+   "gen_questions": [
+    "Hányszor ismételhetem meg ugyanazt a tantárgyat javító céllal?",
+    "Mennyi kreditet ismételhetek meg összesen a tanulmányaim alatt javító céllal?",
+    "Milyen korlátozások vonatkoznak a tantárgyak javító célú ismétlésére?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q044",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.029411764705882353,
+   "n_sentences": 34,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.6872896552085876,
+   "gen_questions": [
+    "Milyen segítséget nyújt a kari kreditátviteli bizottság a kiutazás előtt a tantárgyak megtervezéséhez?",
+    "Milyen feltételhez kötik a külföldön teljesített tantárgyak mintatantervi tantárgyként való elismerését?",
+    "Ki gondoskodik a mobilitási ablakos külföldi tantárgyak TR-ben történő rögzítéséről?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q046",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.5,
+   "n_sentences": 6,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8388699889183044,
+   "gen_questions": [
+    "Ki őrzi a vizsgadolgozatot az értékelést követően, és mikor selejtezhető, ha nem kapja vissza a hallgató?",
+    "Mennyi ideig őrzik meg a meg nem kapott vizsgadolgozatokat?",
+    "Mikor és milyen feltétellel selejtezhetők a vizsgaidőszakban keletkezett iratok, például a vizsgadolgozatok?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q047",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.08695652173913043,
+   "n_sentences": 23,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8611750602722168,
+   "gen_questions": [
+    "Hogyan számítható ki a korrigált kreditindex a kreditindexből?",
+    "Mi a különbség a korrigált kreditindex és az összesített korrigált kreditindex között?",
+    "Milyen célból használják az összesített korrigált kreditindexet?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q049",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.1,
+   "n_sentences": 30,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.7905559539794922,
+   "gen_questions": [
+    "Hogyan tehető le a záróvizsga alapképzésen nyelvvizsga hiányában?",
+    "Milyen feltétele van a záróvizsgára bocsátásnak, ha a hallgatónak nincs nyelvvizsgája?",
+    "Mi szükséges az abszolutórium megszerzéséhez és a záróvizsgához nyelvvizsga helyett?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q050",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.08333333333333333,
+   "n_sentences": 12,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8112981915473938,
+   "gen_questions": [
+    "Hány pont szerezhető a hozott átlagért és hány a felvételi vizsgán az MSc felvételin?",
+    "Hogyan oszlik meg a 45-45 pontos rendszer a BSc záróvizsgához kapcsolódó MSc felvételin?",
+    "Mekkora pontszám érhető el a tanulmányi átlag alapján és mekkora a vizsgán az MSc felvételi során?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q052",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.038461538461538464,
+   "n_sentences": 26,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.7097406387329102,
+   "gen_questions": [
+    "Hány kredites kell legyen a záróvizsgára választott tantárgy a gazdaságinformatikus MSc szakon?",
+    "Milyen minimális kreditértékkel kell rendelkeznie a gazdaságinformatikus MSc záróvizsgájához választott tantárgynak?",
+    "Mennyi a minimális kreditszáma a gazdaságinformatikus mesterképzésen a záróvizsgai szóbeli feleléshez választott tantárgynak?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q053",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.08333333333333333,
+   "n_sentences": 12,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8385581970214844,
+   "gen_questions": [
+    "Mennyi időn belül kell kikérnie a KTB állásfoglalását a KTH-nak, ha ő az elbíráló?",
+    "Mi a teendője a KTH-nak a kérelem benyújtását követő három munkanapon belül jogorvoslat esetén?",
+    "Ki és milyen határidővel kéri ki a KTB állásfoglalását, ha a jogorvoslati kérelem elbírálója a KTH?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q054",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.015037593984962405,
+   "n_sentences": 133,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9606330990791321,
+   "gen_questions": [
+    "Hány munkanapból áll a vizsgaidőszak a 2026/27-es tavaszi félévben?",
+    "Mennyi a tavaszi félév vizsgaidőszakának időtartama a 2026/27-es tanévben?",
+    "Hány munkanapos a 2027-es tavaszi féléves vizsgaidőszak?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q055",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.23809523809523808,
+   "n_sentences": 21,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8475545048713684,
+   "gen_questions": [
+    "Mennyi nyelvi kreditet kell teljesítenem alapképzésen nyelvvizsga hiányában?",
+    "Hány idegen nyelvi kreditet írnak elő BSc képzésen azoknak, akiknek nincs középfokú komplex nyelvvizsgájuk?",
+    "Mi a minimális nyelvi kreditszám alapképzésen nyelvvizsga nélkül?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q056",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.1,
+   "n_sentences": 10,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8357844352722168,
+   "gen_questions": [
+    "Mennyi a nappali képzésben a heti tanórák megengedett átlagos minimuma és maximuma?",
+    "Milyen korlátozások vonatkoznak a nappali munkarendű teljes idejű képzésekben a tanórák heti átlagos számára?",
+    "Mely tantárgyak tanóráit kell figyelmen kívül hagyni a nappali képzés heti átlagos óraszámának kiszámításakor?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q057",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.09523809523809523,
+   "n_sentences": 21,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9433305859565735,
+   "gen_questions": [
+    "Mikor kell benyújtani az önköltség alóli részleges mentességi kérelmet az őszi félévben?",
+    "Mi a határideje az őszi félévben a fizetési kötelezettség alóli részleges mentesség igénylésének?",
+    "Meddig adható be a mentességi kérelem az önköltséggel kapcsolatban az őszi félévben?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q058",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.1111111111111111,
+   "n_sentences": 9,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8463239669799805,
+   "gen_questions": [
+    "Milyen határidővel nyújtható be kérelem egy tantárgy utólagos leadására a félévben?",
+    "Hogyan és meddig kérhetem egy kurzus utólagos leadását a TR-en keresztül?",
+    "Mikor jár le a határidő a tantárgyak és kurzusok utólagos leadására?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q059",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.2222222222222222,
+   "n_sentences": 18,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8971209526062012,
+   "gen_questions": [
+    "Meddig vehetnek fel és adhatnak le kurzusokat a 2026-os pótfelvételisek külön kérelem nélkül?",
+    "Milyen határidővel módosíthatják tantárgyaikat a 2026. évi pótfelvételivel bekerült hallgatók külön kérelem benyújtása nélkül?",
+    "Mik a tantárgyfelvétel és -leadás határidői a 2026-os pótfelvételi eljárásban felvett hallgatók számára?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q061",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.017241379310344827,
+   "n_sentences": 58,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9786906242370605,
+   "gen_questions": [
+    "Mennyibe kerül a B-típusú bérlet a BME Sportközpontban, és hány alkalomra érvényes?",
+    "Mennyi a BME Sportközpontban használatos B-típusú bérlet ára és hány alkalmas?",
+    "Hány alkalomra jogosít a B-típusú bérlet a BME Sportközpontban, és mi az ára?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q062",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.3076923076923077,
+   "n_sentences": 13,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9056816697120667,
+   "gen_questions": [
+    "Mennyi idővel a záróvizsga előtt vonható vissza a jelentkezés?",
+    "Mi a határideje a záróvizsga-jelentkezés visszavonásának?",
+    "Hány órával a záróvizsga kezdete előtt kell jelezni, ha mégsem veszek részt rajta?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q063",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.06382978723404255,
+   "n_sentences": 47,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.9076922535896301,
+   "gen_questions": [
+    "Mikor tartják 2027 januárjában a villamosmérnökök és mérnökinformatikusok közös BSc záróvizsgáját és MSc felvételi vizsgáját?",
+    "Pontosan melyik napon esedékes 2027 januárjában a vill/info közös BSc záróvizsga és MSc felvételi?",
+    "Milyen időpontot határoztak meg a villamosmérnök és mérnökinformatikus szakok közös BSc záróvizsgájára és MSc felvételi vizsgájára 2027 januárjában?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q067",
+   "answerable_gold": true,
+   "answered": false,
+   "context_relevance": 0.0,
+   "n_sentences": 12,
+   "_cached": false
+  },
+  {
+   "id": "q068",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.15384615384615385,
+   "n_sentences": 26,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8191630244255066,
+   "gen_questions": [
+    "Mikor kell a BProf képzésben résztvevőknek felvenniük a szakdolgozat-készítés tantárgyat az őszi félévben?",
+    "Hányadik napok között zajlik a szakdolgozat tantárgy végleges felvétele 2026 őszén a BProf-on?",
+    "Milyen határidőhöz kötik a szakdolgozat-készítés tantárgy felvételét az őszi regisztrációs héten?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q069",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.058823529411764705,
+   "n_sentences": 51,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.7596351504325867,
+   "gen_questions": [
+    "Mennyi nyelvi kreditet kaphatok BProf-on, ha idegen nyelven készítem a szakdolgozatot és prezentálok is előtte?",
+    "Hogyan szerezhetek 3 nyelvi kreditet a szakdolgozattal Üzemmérnök-informatikus alapképzésen?",
+    "Milyen engedélyek szükségesek ahhoz, hogy valaki idegen nyelven írja a szakdolgozatát a BProf képzésen?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q070",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.125,
+   "n_sentences": 8,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.8329959511756897,
+   "gen_questions": [
+    "Mi történik az osztott záróvizsga keretében letett részvizsgával, ha a félév végéig nem szerzem meg a végbizonyítványt?",
+    "Beszámítják-e később a részvizsga eredményét, ha az osztott záróvizsga részvizsgája után nem szerzem meg az abszolutóriumot a félév végéig?",
+    "Érvényben marad-e az osztott záróvizsga részvizsgája, amennyiben a félév végéig hiányzik a végbizonyítványom?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q073",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.17647058823529413,
+   "n_sentences": 17,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.7024934887886047,
+   "gen_questions": [
+    "Mennyi a különeljárási díja a házi feladat késedelmes beadásának, és mi a legkésőbbi határidő?",
+    "Milyen határidők vonatkoznak a késve leadott részteljesítményekre, és mennyibe fognak kerülni?",
+    "Mennyit kell fizetni a határidőn túl benyújtott hallgatói feladatért, és addig mikor lehet leadni?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q075",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.25,
+   "n_sentences": 8,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.7238966822624207,
+   "gen_questions": [
+    "Milyen esetekben nem engedélyezett a záróvizsga letétele MSc képzésen?",
+    "Milyen feltételek hiányában tagadják meg a záróvizsgára bocsátást mesterképzésen?",
+    "Mikor zárkóznak el az MSc záróvizsgázás lehetősége elől?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q076",
+   "answerable_gold": true,
+   "answered": true,
+   "context_relevance": 0.25,
+   "n_sentences": 12,
+   "groundedness": 1.0,
+   "fully_grounded": 1.0,
+   "unsupported": [],
+   "answer_relevance": 0.7873843312263489,
+   "gen_questions": [
+    "Elveszítem a tanulmányi ösztöndíjamat, ha passziválok egy félévet?",
+    "Milyen hatással van a félév szüneteltetése a tanulmányi ösztöndíjra?",
+    "Hogyan számítják ki a tanulmányi ösztöndíjat félévszünetelés után?"
+   ],
+   "_cached": false
+  },
+  {
+   "id": "q077",
+   "answerable_gold": false,
+   "answered": false,
+   "context_relevance": 0.0,
+   "n_sentences": 6,
+   "_cached": false
+  },
+  {
+   "id": "q079",
+   "answerable_gold": false,
+   "answered": false,
+   "context_relevance": 0.0,
+   "n_sentences": 14,
+   "_cached": false
+  },
+  {
+   "id": "q080",
+   "answerable_gold": false,
+   "answered": false,
+   "context_relevance": 0.0,
+   "n_sentences": 27,
+   "_cached": false
+  },
+  {
+   "id": "q082",
+   "answerable_gold": false,
+   "answered": false,
+   "context_relevance": 0.0,
+   "n_sentences": 27,
+   "_cached": false
+  },
+  {
+   "id": "q083",
+   "answerable_gold": false,
+   "answered": false,
+   "context_relevance": 0.0,
+   "n_sentences": 1,
+   "_cached": false
+  },
+  {
+   "id": "q084",
+   "answerable_gold": false,
+   "answered": false,
+   "context_relevance": 0.0,
+   "n_sentences": 10,
+   "_cached": false
+  },
+  {
+   "id": "q086",
+   "answerable_gold": false,
+   "answered": false,
+   "context_relevance": 0.0,
+   "n_sentences": 22,
+   "_cached": false
+  }
+ ]
+}
