@@ -1,0 +1,14 @@
+# Hugging Face Space futtatási függőségei (a gradio-t a Space SDK telepíti, lásd deploy/space_README.md).
+# ZeroGPU-s Space: CUDA-s torch, a ZeroGPU által támogatott verziók egyike (2.8–2.13); helyben 2.15 fut.
+torch==2.13.0
+sentence-transformers==6.3.0
+transformers==5.24.1
+faiss-cpu==1.16.0
+bm25s==0.3.16
+PyStemmer==3.1.0
+numpy==2.5.4
+rapidfuzz==3.14.6
+pyyaml==6.0.3
+requests==2.34.2
+python-dotenv==1.2.4
+truststore==0.10.5

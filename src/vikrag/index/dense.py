@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -24,7 +25,7 @@ PREFIXES = {"intfloat/multilingual-e5-large": ("query: ", "passage: "), "intfloa
 def get_model(name: str = DEFAULT_MODEL):
     from sentence_transformers import SentenceTransformer
 
-    m = SentenceTransformer(name, device="cpu")
+    m = SentenceTransformer(name, device=os.environ.get("VIKRAG_DEVICE", "cpu"))  # a Space-en (ZeroGPU): cuda
     m.max_seq_length = 512
     return m
 

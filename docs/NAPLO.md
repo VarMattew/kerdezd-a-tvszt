@@ -350,3 +350,25 @@ A qwen marad: ugyanolyan pontos, mint a flash-lite, és nem azonos a bíróval. 
 - A legtöbb „finomhangolási” kísérlet (top-k, RRF k, min_keep, relatív küszöb) **nem mozdít a számokon**, ha a retrieval már 0,96-on áll. A nagy döntések a szerkezetfelismerő chunkolás, a fejléc, a lekérdezés-átírás és a reranker voltak.
 - A kontextus-abláció LLM nélkül fut, a generálás pedig rögzített kontextusból. Így egy kísérlet percek alatt, kvóta nélkül lefut, és csak a valóban változó kérdések kerülnek az LLM-hez.
 - Egy szám mögé mindig érdemes kérdésenként benézni: a crossref-javulás egyetlen kérdésből (q067) jön, de az épp a kereszthivatkozás tankönyvi esete.
+
+## 2026-12-02 – F7: telepítés a Hugging Face Spaces-re
+
+**Mit csináltunk**
+- **Gradio-felület** (`app.py`), amely a kiértékelt végleges folyamatot változtatás nélkül futtatja:
+  - válasz pontos hivatkozásokkal és idézet-ellenőrzéssel;
+  - a modell által látott források, az eredeti dokumentum adott oldalára mutató linkkel;
+  - „Hogyan találtam meg?” panel: lekérdezés-változatok, BM25-, dense-, RRF- és reranker-rangok, kereszthivatkozás-bővítés;
+  - Kiértékelés fül.
+- **Feltöltés** (`scripts/deploy_space.py`): kód, index, promptok, szótár, valamint a reranker- és LLM-gyorsítótár (a példakérdések így kvóta nélkül válaszolnak). Az API-kulcsok Space-titokként vannak megadva, nem kerülnek a repóba.
+
+**Hibák és döntések**
+- **CPU Basic helyett ZeroGPU:** a Hugging Face ma már csak PRO-előfizetéssel enged Gradio-Space-t ingyenes CPU-n (HTTP 402). Ingyenes fiókkal ZeroGPU-n fut:
+  - a bge-m3 és a reranker a modul betöltésekor kerül a GPU-ra;
+  - a keresés és az újrarangsorolás `@spaces.GPU`-függvényben fut;
+  - helyben minden változatlanul CPU-n fut (`VIKRAG_DEVICE`);
+  - a ZeroGPU csak a torch 2.8–2.13 verziókat támogatja, ezért a Space-en torch 2.13 fut.
+- **Gyorsítótár-mappa:** a Hub nem enged `.cache/` alá feltölteni, ezért a gyorsítótár `seed_cache/` néven megy fel, és az app induláskor visszamásolja.
+- **SQLite-szálkezelés:** a reranker gyorsítótárának SQLite-kapcsolatát a Gradio más szálból hívta → `check_same_thread=False` (a kérések egyesével futnak).
+- **Elvetett ötletek:**
+  - A HF-sablon (`ChatInterface` + `InferenceClient`, `gpt-oss-20b`) nem korlátlan, mert a látogató saját HF-kreditjét fogyasztja, a `gpt-oss-20b` pedig az E11-ben a leggyengébb generátor volt (0,85).
+  - Beszélgetős (többfordulós) mód: a feladat nem kéri. Kérdés–válasz előzménnyel kb. +40% token, és a követő kérdések kezelését a kiértékelő halmaz nem méri.

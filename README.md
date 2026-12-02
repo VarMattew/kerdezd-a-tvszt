@@ -6,7 +6,7 @@ RAG-alapú chatbot a **BME VIK-re érvényes** tanulmányi szabályzatokhoz (TVS
 
 **Állapot:** fejlesztés alatt (F6 kész: kísérletek, RAG-triád, bíró-validálás; test: retrieval hit@5 0,96, válaszhelyesség 0,95, kereszthivatkozás-bővítéssel 0,97; a bíró és a kézi pontozás egyezése: kappa 0,80). A részletes terv: [TERV.md](TERV.md), a fejlesztési napló: [docs/NAPLO.md](docs/NAPLO.md).
 
-- 🌐 Demó (Hugging Face Spaces): *hamarosan*
+- 🌐 Demó (Hugging Face Spaces, ZeroGPU): https://huggingface.co/spaces/MattewVar/kerdezd-a-tvszt
 - 📊 Kiértékelés: 86 kérdés ([eval/questions.jsonl](eval/questions.jsonl)), eredmények: [results/](results/); a baseline-számok a [TERV 3.1](TERV.md#31-kiértékelő-halmaz-cél-80100-kérdés-minimum-50) alatt
 
 ## Fejlesztői környezet
@@ -34,6 +34,13 @@ uv run python scripts/ask.py "Bebuktam a zh-t, mi lesz az aláírással?" --base
 ```
 
 Az alapértelmezett folyamat (`configs/final.yaml`): szótáras + LLM-es lekérdezés-átírás → BM25 ∥ bge-m3 → RRF → `bge-reranker-v2-m3` → zajszűrés → kereszthivatkozott bekezdések hozzáfűzése → válasz pontos hivatkozással. Minden lépés kapcsolható (`RAGConfig`); a reranker CPU-n kérdésenként kb. 10 s.
+
+Webes felület helyben és a Space frissítése (a `.env`-ben `HF_TOKEN` kell; a Space-en a `GROQ_API_KEY` és a `GEMINI_API_KEY` titokként van megadva):
+
+```bash
+uv run python app.py                    # http://127.0.0.1:7860
+uv run python scripts/deploy_space.py   # kód + index + gyorsítótár -> <HF-felhasználó>/kerdezd-a-tvszt (ZeroGPU)
+```
 
 Kiértékelés (`results/<név>.json` + `results/summary.csv`):
 

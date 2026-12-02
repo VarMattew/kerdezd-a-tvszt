@@ -7,6 +7,7 @@ gyorsítótárba kerülnek (SQLite; kulcs: modell + kérdés + chunk-szöveg has
 from __future__ import annotations
 
 import hashlib
+import os
 import sqlite3
 from functools import lru_cache
 from pathlib import Path
@@ -27,7 +28,8 @@ def _model(name: str, max_length: int):
     from sentence_transformers import CrossEncoder
 
     # az aktivációt kifejezetten megadjuk: a bge-reranker alapból szigmoidot használ, az mMiniLM nyers logitot adna
-    return CrossEncoder(name, max_length=max_length, activation_fn=torch.nn.Sigmoid())
+    return CrossEncoder(name, max_length=max_length, activation_fn=torch.nn.Sigmoid(),
+                        device=os.environ.get("VIKRAG_DEVICE", "cpu"))  # a Space-en (ZeroGPU): cuda
 
 
 class Reranker:
@@ -36,7 +38,7 @@ class Reranker:
         self.max_length = max_length
         self.with_header = with_header
         CACHE_DB.parent.mkdir(parents=True, exist_ok=True)
-        self.db = sqlite3.connect(CACHE_DB)
+        self.db = sqlite3.connect(CACHE_DB, check_same_thread=False)  # Gradio/ZeroGPU más szálból hívja (a sor egyesével fut)
         self.db.execute("CREATE TABLE IF NOT EXISTS s (k TEXT PRIMARY KEY, v REAL)")
 
     def _key(self, query: str, text: str) -> str:
