@@ -46,6 +46,9 @@ question ─► query variants: original · slang glossary expansion · LLM rewr
 
 - **Corpus:** 43 public documents (TVSZ, TJSZ, faculty regulations, final exam and specialisation rules, internship rules,
   BSc/MSc/BProf programme curricula, academic calendar, guides), listed in [data/sources.yaml](data/sources.yaml). The scanned TJSZ was OCR-ed (Tesseract, Hungarian model).
+- **Course pages:** the public course data sheets on portal.vik.bme.hu refuse automated access (HTTP 403), and we did not try to get
+  around that. Course information (credits, recommended semester, assessment type, prerequisites where given) therefore comes from the
+  official programme curricula of the faculty: 472 course records, each cited like `[Villamosmérnöki MSc képzési program – mintatanterv: Önálló laboratórium]`.
 - **Structure-aware chunking:** a span-level PDF parser recognises chapters, §, paragraphs, items, annexes and footnotes, so every chunk
   is one paragraph with a stable id (`tvsz:54:4`) and a human citation (`TVSZ 54. § (4)`). 5,191 chunks; a stratified 30-chunk audit was 30/30 correct.
 - **Context header:** each chunk is indexed as `document › chapter › § › paragraph` + text, so an otherwise vague paragraph
