@@ -75,6 +75,11 @@ RAG triad (groundedness, answer relevance, context relevance) ([eval/triad.py](e
 
 ### Retrieval: what each step added (test, 52 answerable questions)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/retrieval_steps-dark.svg">
+  <img alt="Bar chart of hit@5 on the test split: BM25 0.69, dense 0.92, hybrid RRF baseline 0.81, hybrid with query rewriting 0.88, hybrid with reranker 0.94, final system with rewriting and reranker 0.96." src="docs/figures/retrieval_steps.svg" width="720">
+</picture>
+
 | Configuration | hit@1 | hit@5 | MRR | English hit@5 | slang hit@5 |
 |---|---|---|---|---|---|
 | BM25 | 0.52 | 0.69 | 0.58 | 0.00 | 0.33 |
@@ -85,7 +90,15 @@ RAG triad (groundedness, answer relevance, context relevance) ([eval/triad.py](e
 | **hybrid + both rewrites + bge reranker (final)** | 0.81 | **0.96** | 0.87 | **1.00** | **1.00** |
 
 Note that plain hybrid search was *worse* than dense alone: BM25 is useless on English and slang questions and drags the good dense
-results down in the fusion. Query rewriting and the reranker fixed that.
+results down in the fusion. Query rewriting and the reranker fixed that:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/by_type-dark.svg">
+  <img alt="Grouped bar chart of hit@5 by question type, baseline vs final: English 0.33 to 1.00, slang 0.33 to 1.00, fact 0.87 to 0.93, numeric 0.92 to 0.92, course data 1.00 to 1.00, multi-source 0.86 to 1.00." src="docs/figures/by_type.svg" width="720">
+</picture>
+
+The English and slang groups are small (3 and 6 test questions), but the direction is the same on the full 76-question set.
+Figures are generated from the stored results by [scripts/make_figures.py](scripts/make_figures.py).
 
 ### Ablations (F6)
 
