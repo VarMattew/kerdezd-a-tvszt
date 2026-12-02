@@ -372,3 +372,18 @@ A qwen marad: ugyanolyan pontos, mint a flash-lite, és nem azonos a bíróval. 
 - **Elvetett ötletek:**
   - A HF-sablon (`ChatInterface` + `InferenceClient`, `gpt-oss-20b`) nem korlátlan, mert a látogató saját HF-kreditjét fogyasztja, a `gpt-oss-20b` pedig az E11-ben a leggyengébb generátor volt (0,85).
   - Beszélgetős (többfordulós) mód: a feladat nem kéri. Kérdés–válasz előzménnyel kb. +40% token, és a követő kérdések kezelését a kiértékelő halmaz nem méri.
+
+**Élő próba és ismert korlát: a reranker néha kiszűri a helyes bekezdést**
+- Az élő Space-en (ZeroGPU) egy gyorsítótárban nem szereplő kérdés végigfutott: a keresés 2,8 s, a generálás 1,6 s (CPU-n a keresés 10–30 s volt).
+- **A próbakérdés:** „Ha beteg vagyok a vizsga napján, igazolással elhalaszthatom a vizsgát, és elveszik ilyenkor egy vizsgalehetőség?”
+- **A rendszer válasza:** „nem tudom”. A válasz pedig benne van a TVSZ 120. § (7)-ben: a vizsgáról való távollétet nyolc napon belül igazolni kell.
+- **Hol veszett el:**
+  - a hibrid keresés (RRF) a 120. § (7)-et **első helyre** tette;
+  - a bge-reranker csak 0,014-es valószínűséget adott neki (8. hely);
+  - ez a 0,05-ös küszöb alatt van és a top-5-ön is kívül esik, így nem került az LLM elé;
+  - a modell a kapott, nem releváns bekezdésekből helyesen nem talált ki választ;
+  - a GPU-s és a helyi CPU-s futás ugyanazt a rangsort adta.
+- **Ugyanaz a gyengeség**, amit az F5 kézi próbája („Bebuktam a zh-t…”, TVSZ 114. § (3): 0,042) mutatott: egy-egy köznyelvi kérdésnél a cross-encoder alulpontozza a helyes bekezdést.
+- **Gyakoriság:** a kiértékelő halmazon ritka (hit@5 0,96), és az E12 küszöb-/min_keep-változatai sem javítottak rajta.
+- **Lehetséges javítás (nincs bevezetve):** az RRF első találata mindig maradjon a kontextusban, vagy a reranker- és az RRF-pontszám legyen kombinálva.
+- Ez a végleges rendszer módosítása volna, ezért csak új, előre rögzített mérés után kerülhetne be; addig ismert korlátként szerepel.
