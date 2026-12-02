@@ -1,7 +1,7 @@
 # Fejlesztési napló – ágenssel közös munka
 
 > Leadandó: *„the experiences and lessons learned (e.g. which copilots and agents were used, the key prompts, and what had to be fixed by hand)”*
-> Minden munkamenet végén új bejegyzés. A kulcsfontosságú promptok szó szerint szerepelnek.
+> Minden munkamenet végén új bejegyzés. A rendszer kulcspromptjai verziózott fájlok a `prompts/` mappában (összefoglalásuk a README-ben).
 
 **Használt eszközök (összesítő, folyamatosan bővül):**
 | Eszköz | Mire |
@@ -19,10 +19,8 @@
 4. Döntések: csak VIK; Hugging Face Spaces (Gradio); ingyenes Groq/Gemini API, később lokális Qwen; határidő dec. 7. → ütemterv.
 5. F0: git repó, mappastruktúra, `pyproject.toml` (uv), `.gitignore`, `.env.example`, `data/sources.yaml`, füstteszt.
 
-**Kulcsfontosságú promptok (szó szerint)**
-> „Ebbe a mappába fogunk dolgozni. A feladat a BME "AI in Practice" órájának a félévközi feladata. […] Ötleteljünk kicsit hogy hogyan lehetne ezt jól megcsinálni.”
-
-> „[…] a mappába a TVSZ mellé betettem egy diasort is RAG.pdf néven amiben a tárgyból leadott RAG rendszerek részletei vannak és gyakorlatilag egy best practice eljárás hogy jól sikerüljön. Vegyük ezt a diát alapul a megvalósításhoz. […] készítsünk egy részletes tervet egy markdown fájlba.”
+**Kiindulás**
+- A feladatleírásból és az órai RAG-diasorból indultunk: az ágens ezek alapján írta meg a részletes tervet, ez lett a további munka „szerződése”.
 
 **Érdekes megfigyelések / ágens által talált problémák**
 - A **régi** TVSZ-PDF-ben (2022-es egységes szerkezet) a bekezdésszámok („(1)”, „(2)”) **nem voltak benne a szövegrétegben**: Word-automatikus számozásként csak rajzolódtak, a helyükön egy `ArialMT` szóköz-span állt. Ez a pontos hivatkozást veszélyeztette volna (elrendezésalapú rekonstrukció kellett volna).
@@ -50,8 +48,7 @@
 3. `scripts/fetch.py`: udvarias letöltő (saját User-Agent, 1,5 s szünet, formátum-ellenőrzés, `manifest.json` SHA-256-tal). Eredmény: **43 dokumentum**.
 4. A letöltött PDF-ek gyors profilozása: oldalszám, szöveghossz, §- és bekezdésszámok, tárgykódok.
 
-**Kulcsfontosságú prompt**
-> „Igen, jöhet az F1”, vagyis az ágens a terv alapján önállóan végezte a forráskeresést.
+Az ágens a terv alapján önállóan végezte a forráskeresést.
 
 **Érdekes megfigyelések / akadályok**
 - **portal.vik.bme.hu: 403 minden kérésre**, a robots.txt-re is. Az ágens egy böngészőnek álcázott User-Agenttel próbálkozott volna, de ezt a Claude Code biztonsági ellenőrzője **jogosan letiltotta**, mert egy hozzáférési korlát megkerülése lett volna. → A tárgyadatlapok helyett a képzési programok mintatanterveit használjuk.
@@ -65,7 +62,7 @@
 **Kézi beavatkozás**
 - Az ágens a régi `data/raw/tvsz/BME_TVSZ.pdf` másolatot (bájtra azonos a letöltött `tvsz.pdf`-fel) törölte volna, de az auto mode ezt nem engedte; a felhasználóra bízva.
 
-**Kiegészítés: a TJSZ OCR-ezése** (a felhasználó döntése: „OCR-ezzük”)
+**Kiegészítés: a TJSZ OCR-ezése** (a felhasználó döntése alapján)
 - A gépen nem volt Tesseract. Az ágens észrevette, hogy van MSYS2, és annak csomagkezelőjével telepítette a Tesseract 5.3.4-et és a magyar nyelvi modellt (`pacman -S mingw-w64-ucrt-x86_64-tesseract-ocr …-data-hun`).
 - Kiderült, hogy a **PyMuPDF beépített Tesseract-motorral** rendelkezik, csak a `tessdata` nyelvi fájlok kellenek. Így nem kellett külön Python OCR-csomag (pl. pytesseract, EasyOCR/torch).
 - `scripts/ocr_pdf.py`: 300 dpi-s renderelés, oldalanként párhuzamosan (6 folyamat), kereshető PDF a kimenet. 110 oldal kb. 80 másodperc alatt.
@@ -82,8 +79,7 @@
 3. 8 teszt (`tests/test_ingest.py`), köztük egy, amely a felépített korpuszon néz meg ellenőrző pontokat (pl. `tvsz:54:4` = „TVSZ 54. § (4)”, szövegben „2,75”).
 4. 30 chunk rétegzett auditja (`scripts/sample_chunks.py` + `scripts/audit_chunks.py`) → **30/30 helyes**.
 
-**Kulcsfontosságú prompt**
-> „Igen, jöhet az F2”, vagyis az ágens a terv alapján önállóan dolgozott; a felhasználói döntések korábban születtek (OCR, terjedelem).
+Az ágens a terv alapján önállóan dolgozott; a felhasználói döntések (OCR, terjedelem) korábban születtek.
 
 **Hibák, amelyeket az ágens maga talált és javított (iteratív hibakeresés)**
 - **Kiskapitális fejezetcímek:** „I. F EJEZET”, „Á LTALÁNOS” → a spanokat a vizuális rés alapján fűzi össze, nem mindig szóközzel.
@@ -387,3 +383,13 @@ A qwen marad: ugyanolyan pontos, mint a flash-lite, és nem azonos a bíróval. 
 - **Gyakoriság:** a kiértékelő halmazon ritka (hit@5 0,96), és az E12 küszöb-/min_keep-változatai sem javítottak rajta.
 - **Lehetséges javítás (nincs bevezetve):** az RRF első találata mindig maradjon a kontextusban, vagy a reranker- és az RRF-pontszám legyen kombinálva.
 - Ez a végleges rendszer módosítása volna, ezért csak új, előre rögzített mérés után kerülhetne be; addig ismert korlátként szerepel.
+
+## 2026-12-02 – F9: lezárás (angol README)
+
+- **Nyelv:** a tárgy hivatalos nyelve angol (a felhasználó jelezte a végén), ezért angol lett a leadandó minden része, amelyet a javító elolvas vagy kipróbál: a README, a Gradio-felület és a Space-leírás.
+- **Ami magyar marad:**
+  - a NAPLO és a TERV mint munkadokumentumok, a README „development log (Hungarian)” néven hivatkozik rájuk;
+  - a promptok, mert a kiértékelt rendszer részei, és a fordítás megváltoztatná a mért rendszert;
+  - a kérdéshalmaz, mert a korpusz magyar.
+- **A README tartalma:** eredmények, a folyamat leírása, kiértékelés és ablációk, ismert korlátok, valamint a tanulságok (eszközök, munkamódszer, a rendszer kulcspromptjai, kézi beavatkozások, az ágens hibái, RAG-tanulságok) és a futtatási parancsok.
+- **Demóvideó:** opcionális; a felhasználó idő hiányában valószínűleg kihagyja.
